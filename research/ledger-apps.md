@@ -1,0 +1,46 @@
+# Ledger: apps (existing public-speaking / articulation apps)
+
+- [done] https://support.microsoft.com/en-us/powerpoint/suggestions-from-speaker-coach — Suggestions from Speaker Coach (MS) — official metrics + thresholds (pace, fillers, pitch)
+- [done] https://support.microsoft.com/office/rehearse-your-slide-show-with-speaker-coach-cd7fc941-5c3b-498c-a225-83ef3f64f07b — Rehearse with Speaker Coach — UX of rehearsal report
+- [done] https://learn.microsoft.com/en-us/training/modules/develop-confident-presenters-speaker-progress/navigate-speaker-progress-dynamic-presentations — Speaker Progress (MS Teams/Reading Coach) — progress tracking UX
+- [done] https://www.microsoft.com/en-us/education/blog/2023/02/strengthen-presentation-skills-with-speaker-coach/ — MS edu blog on Speaker Coach — feature details
+- [done] https://yoodli.ai/ — Yoodli homepage — feature set
+- [done] https://yoodli.ai/blog/what-is-an-ai-speech-coach — Yoodli blog — what they measure
+- [done] https://yoodli.ai/use-cases/toastmasters — Yoodli for Toastmasters — metrics / roleplay
+- [done] https://www.inc.com/minda-zetlin/improve-public-speaking-elon-musk-speech-yoodli.html — Inc on Yoodli analysis — example metrics
+- [done] https://www.techlearning.com/how-to/what-is-yoodli-how-to-use-it-to-teach-public-speaking — TechLearning Yoodli how-to — metric list
+- [done] https://play.google.com/store/apps/details?id=com.orai — Orai Play Store — features, Android
+- [done] https://venturebeat.com/ai/orai-app-uses-ai-to-help-you-become-a-better-public-speaker — VentureBeat on Orai — metrics
+- [done] https://poised.com/ — Poised homepage — live meeting coach
+- [done] https://dataconomy.com/2023/01/how-to-use-poised-ai-reviews-features-what/ — Poised features review
+- [done] https://apps.apple.com/us/app/-/id1071468459 — Speeko App Store — courses, metrics
+- [done] https://speeko.co/ — Speeko homepage
+- [done] https://www.macstories.net/reviews/improve-your-speeches-with-ummo/ — Ummo review — metrics
+- [done] https://virtualspeech.com/blog/analysing-speech-in-vr-with-feedback — VirtualSpeech 9,000 speeches data — norms
+- [done] https://virtualspeech.com/blog/practice-virtual-reality-improve-eye-contact — VirtualSpeech eye contact — measurement
+- [done] https://www.bustle.com/articles/161673-the-likeso-app-evaluates-your-speech-based-on-the-number-of-filler-words-you-use — LikeSo review — filler scoring
+- [done] https://wtop.com/business-finance/2017/01/like-use-filler-words-stop-app — LikeSo article
+- [done] https://www.vocalimage.app/ — Vocal Image homepage — features
+- [done] https://www.vocalimage.app/en/public-speaking/filler-words/ — Vocal Image filler words page
+- [done] https://makeheadway.com/blog/vocal-image-app-review — Vocal Image review — exercises, UX
+- [done] https://apps.apple.com/us/app/vocal-image-ai-speaking-coach/id1535324205 — Vocal Image App Store
+- [done] https://apps.apple.com/us/app/elsa-speak-english-learning/id1083804886 — ELSA Speak App Store — scoring, gamification
+- [done] https://www.toastmasters.org/membership/club-meeting-roles — Toastmasters meeting roles — Ah-Counter, Timer norms
+- [done] https://www.toastmasters.org/education/pathways/frequently-asked-questions — Pathways FAQ — levels/projects structure
+- [done] https://blog.duolingo.com/video-call — Duolingo Video Call — conversational speaking UX
+- [done] https://blog.duolingo.com/covering-all-the-bases-duolingos-approach-to-speaking-skills — Duolingo speaking approach
+- [done] https://preply.com/en/blog/best-public-speaking-apps/ — Roundup of public speaking apps — discovery
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2019/may/handheld-help — Toastmasters mag app roundup — discovery
+- [done] https://support.microsoft.com/en-gb/clipchamp/how-to-use-speaker-coach — Clipchamp Speaker Coach — another MS implementation
+- [done] https://apps.apple.com/us/app/id1566958588 — The Um Detector — filler-word niche app
+- [done] https://apps.apple.com/cr/app/fillerbuster/id1457372887 — Fillerbuster — filler buzzer UX
+- [done] https://web.mit.edu/toastmasters/roles/timer.html — Toastmasters timer role (MIT club) — green/yellow/red timing norms
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2025/feb/manage-your-speaking-time — Toastmasters 2025 article on speaking time — timing norms/drills
+- [done] https://apps.apple.com/us/app/id6470220669 — Credible: Speech Coach — newer competitor
+- [done] https://play.google.com/store/apps/details?id=app.oompf.mobile — Oompf: Speaking Skills Coach (Android) — Android competitor
+- [done] https://apps.apple.com/pg/app/id6752822613 — Wellspoken: Articulation Coach — direct "articulation" competitor
+- [unreachable] https://apps.apple.com/app/id6765897278 — Orato AI Speech Coach (2026) — new competitor (fetch failed: client_error from App Store)
+- [done] https://apps.apple.com/app/pacecoach/id6758337168 — PaceCoach — pace-specific app
+- [done] https://www.unite.ai/best-ai-tools-for-public-speaking/ — Unite.ai roundup — discovery
+- [done] https://apps.apple.com/app/id6502918007 — Impromptu: Speaking Practice — impromptu drill UX
+- [done] https://apps.apple.com/us/app/id6762933114 — SpeakGym: Impromptu Speaking — gym/drill framing

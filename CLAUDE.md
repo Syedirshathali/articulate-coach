@@ -1,0 +1,30 @@
+# CLAUDE.md: how to work on Articulate
+
+This is a dependency-free PWA. There is no build step, so editing a file is the whole release.
+
+| File | Role |
+|---|---|
+| `content.js` | All curriculum data: `FRAMEWORKS`, `VOICE` lessons, `DRILLS`, `PASSAGES`, `TWISTERS`, `TOPICS`, the 16-day `PLAN`, `COACH_PERSONA` |
+| `app.js` | Logic: mic capture → 16 kHz → `analyze()` (pauses, pitch NSDF, loudness), drawing, Gemini (`G`), `LiveCoach` (Live API WebSocket), `Drive`, the views and the hash router |
+| `styles.css`, `index.html`, `sw.js`, `manifest.webmanifest` | Shell, offline cache and install metadata |
+
+## When the user says "process claude-request.json"
+1. Read `claude-request.json`, which the user exported from Settings. It contains:
+   - `userRequest`: free text saying what they want
+   - `assessment` and `focusAreas`: their measured voice profile
+   - `recentSessions`: metrics plus the last coaching fix for each session
+   - `currentDay`
+2. Make the change, preferring the smallest edit:
+   - New drill → add to `DRILLS`. Its `type` must be one of guided | sustain | glide | read | speak, and it needs the fields the existing drills of that type use.
+   - Plan change → edit `PLAN`. Keep exactly one `warm`, `drill`, `learn`, `speak` per day. `learn` is one of `v:<voiceId>`, `f:<frameworkId>`, `s:<frameworkId>`, `review`.
+   - New framework → add to `FRAMEWORKS` with steps `{key,label,hint}`.
+   - Personalise from data: if `recentSessions` show a metric not improving, add or rotate drills for it (`FOCUS_DRILLS` in app.js maps focus areas to drills).
+3. Rules:
+   - No external libraries.
+   - Must stay light for low-end Android (no heavy per-frame work).
+   - Never invent research numbers; label a target "guide" if it has no source.
+   - Escape all user or AI text with `esc()`.
+4. Bump `CACHE` in `sw.js` (e.g. `articulate-v2`) so phones fetch the new version.
+5. Check: `node --check app.js && node --check content.js`. Optionally serve with `python3 -m http.server` and open every `#/` route.
+6. Commit and push. GitHub Pages redeploys, and the phone picks up the change on its next launch.
+7. Reply with a short list of what changed.

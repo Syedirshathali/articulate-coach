@@ -1,0 +1,50 @@
+# Ledger — books / textbooks / established frameworks
+- [done] https://managementconsulted.com/scqa-framework/ — SCQA Framework (Management Consulted) — SCQA steps, Minto origin, examples
+- [done] https://writing.caltech.edu/documents/30450/Scientific_Storytelling_Handout.pdf — Caltech Scientific Storytelling handout — ABT/cABT templates + exercises
+- [done] https://courses.lumenlearning.com/wm-publicspeaking/chapter/monroes-motivated-sequence/ — Lumen Public Speaking: Monroe's Motivated Sequence — 5 steps open textbook
+- [done] https://www.gsb.stanford.edu/insights/be-better-spontaneous-speaking — Stanford GSB, Abrahams: spontaneous speaking — structures + mindset
+- [done] https://www.monash.edu/student-academic-success/excel-at-writing/how-to-write/business-paper-using-the-minto-approach/how-to-structure-your-essay-with-the-minto-approach — Monash: Minto approach — pyramid answer-first/grouping rules
+- [done] https://www.scientificamerican.com/blog/observations/how-the-word-but-could-save-the-world/ — Olson in SciAm — ABT rationale, AAA/DHY
+- [done] https://www.gvsu.edu/speechlab/monroes-motivated-sequence-46.htm — GVSU speech lab MMS — visualization variants
+- [done] https://www.mindtools.com/a7cklj2/impromptu-speaking-skills — MindTools impromptu speaking — PREP + 30s plan / 2-3 min drill
+- [done] https://courses.lumenlearning.com/suny-oswego-businesscommunicationmgrs2/chapter/11-3-impromptu-speech/ — Lumen/SUNY open textbook: impromptu speech — PREP, past-present-future, quotation true/false/believe
+- [done] https://toastmasters.org/magazine/magazine-issues/2023/sept/impromptu-speaking — Toastmasters Magazine (Abrahams) impromptu — anxiety, Know-Feel-Do, WSN
+- [done] https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews — MIT CAPD STAR — STAR with 20/10/60/10 time split, story bank
+- [done] https://copyblogger.com/problem-agitate-solve/ — Copyblogger PAS — problem-agitate-solve
+- [done] https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/what-so-what-now-what — Univ. Edinburgh Reflection Toolkit — What/So what/Now what origins & questions
+- [done] https://uark.pressbooks.pub/speaking/chapter/organizing-a-speech/ — U Arkansas open textbook: Organizing a speech & power of three — patterns, tricolon, exercises
+- [done] https://www.duarte.com/blog/move-presentation-audience-with-story-techniques-in-presentations/ — Duarte blog: sparkline structure — what is/what could be/new bliss
+- [done] https://martinfowler.com/articles/never-send-slides/nail-your-narrative.html — martinfowler.com: Nail your narrative — Big Idea sentence + 6 story structures
+- [done] https://www.themarginalian.org/2016/05/05/ted-talks-book-chris-anderson/ — The Marginalian on Anderson's TED Talks — give not take, idea as gift
+- [done] https://www.mindtools.com/a2kzeay/ted-talks/ — MindTools summary of TED Talks book — throughline, 5 talk tools
+- [done] https://readingraphics.com/book-summary-ted-talks/11217 — Readingraphics TED Talks summary — 15-word throughline, explanation, prep
+- [done] https://www.inc.com/carmine-gallo/why-your-next-sales-pitch-should-be-no-longer-than-a-ted-talk.html — Gallo (Inc): 18-minute rule — cognitive backlog
+- [done] https://www.supersummary.com/talk-like-ted/part-3-summary — SuperSummary Talk Like TED part 3 — rule of three, 18 min, multisensory
+- [done] https://www.shortform.com/pdf/talk-like-ted-pdf-carmine-gallo — Shortform preview Talk Like TED — 9 secrets, message map, 190 wpm
+- [done] https://www.duarte.com/resources/secret-structure-great-talks/ — Duarte: secret structure of great talks — sparkline detail
+- [done] https://open.lib.umn.edu/commpractice/chapter/the-body-of-the-speech/ — UMN open textbook body of speech — signposts/transitions
+- [done] https://singjupost.com/how-to-speak-so-that-people-want-to-listen-by-julian-treasure-transcript/ — Transcript, Julian Treasure TED "How to speak so that people want to listen" — 7 sins, HAIL, toolbox, warm-up
+- [done] https://tedb-old.byu.edu/?p=5832 — BYU theatre ed: Rodenburg circles of energy lesson — second-circle body steps, centering
+- [done] https://tedb-old.byu.edu/?p=5836 — BYU theatre ed: Second Circle voice lesson — First/Third/Second sonnet drill
+- [done] https://controlledburn.substack.com/p/finding-the-second-circle-a-primer — Substack primer on Second Circle — concept only, no steps
+- [done] https://castingfrontier.com/blog/teachings-of-master-vocal-coach-patsy-rodenburg/ — Casting Frontier on Rodenburg — daily repetition, low breath, circles
+- [done] https://condor.depaul.edu/jjohnso7/bfa2/handouts/warmup.html — DePaul (Jim Johnson) Linklater warm-up handout — full Linklater sequence
+- [done] https://www.penguin.co.uk/books/397805/voice-and-the-actor-by-cicely-berry-obe/9780245520211 — Penguin: Voice and the Actor (Berry) — book scope only
+- [done] https://dbp.theatredance.utexas.edu/teaching-strategies/punctuation-punctuation-p2p — UT Austin Drama-Based Pedagogy: Punctuation to punctuation — Berry/RSC walk-the-punctuation drill
+- [done] https://oralcommprogram.stanford.edu/presentation-and-delivery/improv-games — Stanford Oral Communication Program improv games — 7 games incl. Story Spine
+- [done] https://gsb.stanford.edu/insights/best-using-skills-improv-master-your-moment-communication — Stanford GSB (Klein/Tobin) improv for communication — Shout the Wrong Name etc.
+- [done] https://www.backstage.com/magazine/article/how-to-write-a-joke-742/ — Backstage: How to write a joke — setup/punchline, jab lines
+- [done] https://writersdigest.com/there-are-no-rules/comedy-writing-secrets-triples — Writer's Digest: comic triples — SAP formula
+- [done] https://toastmasters.org/magazine/magazine-issues/2018/july2018/humor — Toastmasters Magazine humor — 4-step assumption joke method
+- [done] https://site.creativelive.com/class/how-to-become-a-funnier-speaker-david-nihill/lessons/basic-comedy-writing-techniques — CreativeLive, David Nihill — funnier speaker techniques
+- [done] https://saylordotorg.github.io/text_stand-up-speak-out-the-practice-and-ethics-of-public-speaking/s17-delivering-the-speech.html — Stand Up, Speak Out ch.14 Delivering the Speech — 4 delivery methods, vocalics, rehearsal
+- [unreachable] https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023 — Exploring Public Speaking (Dalton State) — TOC fetched; body not returned
+- [unreachable] https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/aec186cc-bfbf-46d6-9fa9-94e72afa12c0 — Exploring Public Speaking ch.11 Delivery — only TOC returned by fetcher, body text not served
+- [unreachable] https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab — Exploring Public Speaking ch.11 (alt id) — TOC only, body not served
+- [done] https://open.lib.umn.edu/commpractice/chapter/vocal-delivery/ — UMN open textbook Vocal delivery — 125–150 wpm norm + pitch/volume/pause drills
+- [done] https://toastmasters.org/magazine/magazine-issues/2017/july2017/sidebars/sidebar_eval — Toastmasters: Pathways eval forms — 1–5 scoring categories
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2023/july/evaluations — Toastmasters 2023 Evaluations — sandwich feedback
+- [done] https://www.gsb.stanford.edu/index%2Ephp/insights/how-think-faster-talk-smarter-masterclass-matt-abrahams — Stanford GSB masterclass Think Faster Talk Smarter — drills, pitch starters
+- [done] https://www.mckinsey.com/featured-insights/mckinsey-on-books/author-talks-how-to-speak-confidently-when-youre-put-on-the-spot — McKinsey Author Talks, Abrahams — AMP, pace/space/grace
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2017/mar2017/8tips — Toastmasters: 8 Table Topics tips — 1/1:30/2 min timing
+- [done] https://web.mit.edu/toastmasters/roles/timer.html — MIT Toastmasters timer role — card rules

@@ -1,0 +1,42 @@
+# Ledger: YouTube videos / talks by speaking coaches
+- [done] https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen/transcript — Julian Treasure TED "How to speak so that people want to listen" — HAIL, 7 sins, vocal toolbox, warm-ups (TED page loaded for metadata only; transcript via singjupost)
+- [done] https://singjupost.com/how-to-speak-so-that-people-want-to-listen-by-julian-treasure-transcript/ — Treasure TED transcript mirror — fallback transcript
+- [done] https://opentools.ai/youtube-summary/5-easy-vocal-exercises-to-develop-a-powerful-sounding-voice — Vinh Giang "5 easy vocal exercises" video summary — vocal drills
+- [done] https://opentools.ai/youtube-summary/13-years-of-communication-skills-knowledge-in-53-minutes — Vinh Giang "13 years of communication skills in 53 min" summary — vocal variety framework
+- [done] https://www.jayshetty.me/blog/jay-shetty-vinh-giang-on-why-you-keep-getting-interrupted — Vinh Giang on Jay Shetty (YouTube) blog mirror — interruptions, vocal habits
+- [unreachable] https://www.vinhgiang.com/author/vinhgiang — Vinh Giang blog — mirrors YouTube content — UNREACHABLE: author index page, no drill content/links rendered
+- [done] https://www.gsb.stanford.edu/insights/be-better-spontaneous-speaking — Matt Abrahams Stanford GSB "Think Fast Talk Smart" talk (most-viewed GSB YouTube) — spontaneous speaking steps
+- [done] https://www.gsb.stanford.edu/insights/how-think-faster-talk-smarter-masterclass-matt-abrahams — Abrahams masterclass — structures, drills
+- [done] https://www.gsb.stanford.edu/insights/speaking-without-net-how-master-impromptu-communication — Abrahams impromptu podcast — impromptu frameworks
+- [done] https://chaindesk.ai/tools/youtube-summarizer/priming-how-to-never-be-boring-in-conversation-ITIjlB5Gj3A — Charisma on Command "Priming: never be boring" — conversation humor
+- [unreachable] https://recapio.com/digest/how-to-be-instantly-more-fun-to-talk-to-by-charisma-on-command — Charisma on Command "Instantly more fun to talk to" — playfulness tactics — UNREACHABLE: site closed Dec 2026, no content
+- [done] https://yt.chop.dev/en/v/uodNrln4WTI — Charisma on Command "Play the Opposite Game" — playful conversation game
+- [done] https://chaindesk.ai/tools/youtube-summarizer/7-quick-tips-to-be-charismatic-in-every-conversation-SwmJdp-8pg0 — Charisma on Command 7 charisma tips — charisma tactics
+- [done] https://omny.fm/shows/on-purpose-with/jefferson-fisher-the-1-communication-mistake-people-make-in-arguments-do-this-before-you-respond-to-instantly-lower-tension — Jefferson Fisher on Jay Shetty (YouTube/podcast) — calm voice, pause
+- [done] https://www.shortform.com/blog/hub/personal-life/relationships/personal/how-to-stay-calm-in-an-argument/ — Jefferson Fisher summary — slow/low voice technique
+- [unreachable] https://voicetube.com/videos/158800 — likely filler-word coaching video w/ transcript — um reduction — UNREACHABLE: no transcript; page only title + "embrace pauses"
+- [done] https://www.businessinsider.in/heres-a-breakdown-of-the-speech-that-won-the-world-championship-of-public-speaking/articleshow/43168611.cms — Dananjaya Hettiarachchi 2014 WCPS speech breakdown — staging, props, storytelling
+- [done] https://www.businessinsider.in/a-world-champion-of-public-speaking-uses-this-5-step-process-to-prepare-for-presentations/amp_articleshow/52964166.cms — Dananjaya 5-step prep process — preparation framework
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2026/june/modulate-to-motivate — Toastmasters vocal variety article — drills
+- [done] https://ccdn.toastmasters.org/medias/files/pathways/2021-updates/8104-vocal-variety-and-body-language.pdf — Toastmasters Pathways vocal variety module — official exercises
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2023/sept/impromptu-speaking — Toastmasters impromptu (Table Topics) — impromptu drills
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2018/dec2018/20-humor — Toastmasters 20 humor tips — humor techniques
+- [done] https://www.npr.org/sections/npr-training/2025/05/28/g-s1-65460/aerobics-for-your-voice-3-tips-for-sounding-better-on-air — NPR voice coach (Jessica Hansen) warmups — breathing/resonance
+- [done] https://www.npr.org/sections/npr-training/2025/07/21/g-s1-77621/vocal-warmups-allergies-voice-strain — NPR vocal warmups — warmup routine
+- [done] https://td.org/content/td-magazine/tj-walker-public-speaking-presentation-skills-channel — TJ Walker YouTube channel profile — his method
+- [done] https://www.businessinsider.in/3-rules-of-improv-comedy-can-help-you-have-better-conversations-at-work-and-on-dates/articleshow/53120897.cms — improv rules for conversation — yes-and etc.
+- [done] https://www.shortform.com/podcast/episode/the-mel-robbins-podcast-2026-11-19-episode-summary-1-communication-expert-9-habits-for-clearer-speaking-i-wish-i-knew-sooner — Mel Robbins w/ communication expert (9 habits) — clarity habits
+- [done] https://chaindesk.ai/tools/youtube-summarizer/how-to-be-more-articulate-5-tips-ovKQzvdxUUk — "How to Be More Articulate: 5 Tips" video summary (check if Alex Lyon) — articulateness
+- [done] https://youtubesummary.com/summary/YJXUOJKtn8o — "How to Communicate Clearly and Concisely (Free Mini-Training)" summary — concision
+- [done] https://jefferson-fisher.kit.com/posts/subscriber-first_name-strip-default-hey-here-s-how-to-stop-rambling-and-start-speaking-clearly — Jefferson Fisher newsletter mirroring video: stop rambling — concision drill (partial: framework parts only in the podcast)
+- [done] https://singjupost.com/transcript-jefferson-fisher-on-the-mel-robbins-podcast/ — Jefferson Fisher on Mel Robbins (YouTube) transcript — confident speech
+- [done] https://www.nbcchicago.com/news/business/money-report/want-to-sound-more-assertive-ditch-this-2-word-phrase-says-trial-lawyer-and-communication-expert/3797006/ — CNBC on Jefferson Fisher 2-word phrase — assertive language
+- [done] https://gotranscript.com/public/why-stand-up-comics-arent-always-funny-offstage — transcript: comics offstage humor — conversational humor
+- [done] https://time.com/44168/how-to-be-funny-the-six-essential-ingredients-to-humor — Six steps to being funny — humor framework
+- [done] https://www.toastmasters.org/magazine/magazine-issues/2018/apr2018/sidebars/show-me-the-funny — Toastmasters humor sidebar — humor techniques
+- [done] https://gotranscript.com/public/mastering-voice-resonance-tips-from-a-voiceover-expert-peter-baker — Peter Baker (voiceover) resonance video transcript — chest resonance drill
+- [done] https://www.yahoo.com/lifestyle/public-speaking-expert-reveals-major-171456178.html — Dellara (@legalbaddie) 60-s no-filler game (TikTok, 6M+ views) — filler drill
+- [done] https://www.ted.com/podcasts/how-to-think-fast-and-talk-smart-w-matt-abrahams-transcript — Abrahams on TED podcast transcript — ADD, Four Is, reflection habit
+- [done] https://www.ted.com/podcasts/julian-treasure-transcript — Julian Treasure TED podcast transcript — RASA, BEST, warm-ups, pause 3-5 s
+- [unreachable] https://www.businessinsider.in/a-public-speaking-champion-reveals-the-3-keys-to-a-great-speech/amp_articleshow/52421922.cms — Dananjaya 3 keys video — UNREACHABLE: video-only page, no transcript; keys not in text
+- [unreachable] https://www.udemy.com/course/speak-with-impact-masterclass/ — "Speak with Impact" (target channel not identifiable as a YouTube channel; only Udemy/podcast namesakes) — UNREACHABLE: paywalled course, no transcript
