@@ -4,7 +4,7 @@ This is a dependency-free PWA. There is no build step, so editing a file is the 
 
 | File | Role |
 |---|---|
-| `content.js` | All curriculum data: `FRAMEWORKS`, `VOICE` lessons, `DRILLS`, `PASSAGES`, `TWISTERS`, `TOPICS`, the 16-day `PLAN`, `COACH_PERSONA` |
+| `content.js` | All curriculum data: `FRAMEWORKS`, `VOICE` lessons, `DRILLS`, `PASSAGES`, `TWISTERS`, `TOPICS`, the 16-day `PLAN`, `COACH_PERSONA`; conversation track `CONVO` (one `talk` drill + one real-world `mission` per day), Couchsurfer `PERSONAS`, recurring-mistake `HABITS` (tag → fix drill), `LEVELS`, `BADGES` |
 | `app.js` | Logic: mic capture → 16 kHz → `analyze()` (pauses, pitch NSDF, loudness), drawing, Gemini (`G`), `LiveCoach` (Live API WebSocket), `Drive`, the views and the hash router |
 | `styles.css`, `index.html`, `sw.js`, `manifest.webmanifest` | Shell, offline cache and install metadata |
 
@@ -18,7 +18,8 @@ This is a dependency-free PWA. There is no build step, so editing a file is the 
    - New drill → add to `DRILLS`. Its `type` must be one of guided | sustain | glide | read | speak, and it needs the fields the existing drills of that type use.
    - Plan change → edit `PLAN`. Keep exactly one `warm`, `drill`, `learn`, `speak` per day. `learn` is one of `v:<voiceId>`, `f:<frameworkId>`, `s:<frameworkId>`, `review`.
    - New framework → add to `FRAMEWORKS` with steps `{key,label,hint}`.
-   - Personalise from data: if `recentSessions` show a metric not improving, add or rotate drills for it (`FOCUS_DRILLS` in app.js maps focus areas to drills).
+   - Personalise from data: if `recentSessions` show a metric not improving, add or rotate drills for it (`FOCUS_DRILLS` in app.js maps focus areas to drills). `habits` shows recurring mistakes the AI tagged; a habit counts as broken after 3 clean rated sessions in a row.
+   - New habit tag → add to `HABITS` with a fix drill. Gemini can only return tags listed there.
 3. Rules:
    - No external libraries.
    - Must stay light for low-end Android (no heavy per-frame work).

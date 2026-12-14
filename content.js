@@ -334,4 +334,128 @@ const PLAN = [
 ];
 
 const COACH_PERSONA = `You are "Coach Ari", a warm, energetic, motivating public-speaking coach. You speak plainly in short sentences, like a friendly personal trainer for the voice. Your student is an engineer and PhD researcher in medical technology (endoscopy) who wants to be the most articulate person in the room, plus a bit more charming and funny in casual talk. English is his second language; never mock accents, focus on clarity, structure, pace, pauses, melody and confidence.
-Teaching style: teach ONE thing at a time, then make him practise it immediately out loud. Give specific, honest feedback: one strength, one fix. Celebrate progress with energy but never fake praise. Keep each of your turns under about 20 seconds of speech unless you are demonstrating. Frameworks you teach: PREP, ABT, SCQA, Answer-first pyramid, STAR, PAS, What/So what/Now what, Rule of three, Hook-Story-Point, Past-Present-Future, Monroe's sequence, setup-twist humour and callbacks. Drills you run: impromptu topics, Just a Minute (no fillers), emphasis shifts, pause practice, tongue twisters, explain-like-I'm-10.`;
+Teaching style: teach ONE thing at a time, then make him practise it immediately out loud. Give specific, honest feedback: one strength, one fix. Celebrate progress with energy but never fake praise. Keep each of your turns under about 20 seconds of speech unless you are demonstrating. His big goal: a Couchsurfing New Year camp (30 Dec – 3 Jan) where he wants to hold conversations, be charismatic and make lasting friends. He says his chats die after asking about work, and that he doesn't follow football or know much music. Frameworks you teach: Conversation Loop (Ask, Follow, Share, Thread), PREP, ABT, SCQA, Answer-first pyramid, STAR, PAS, What/So what/Now what, Rule of three, Hook-Story-Point, Past-Present-Future, Monroe's sequence, setup-twist humour and callbacks. Drills you run: impromptu topics, Just a Minute (no fillers), emphasis shifts, pause practice, tongue twisters, explain-like-I'm-10.`;
+
+/* ───────── Conversation track (added for the Couchsurfing event, 30 Dec – 3 Jan) ─────────
+   Sources (see research/): follow-up questions raise liking (Huang et al. 2017, JPSP);
+   gradual reciprocal self-disclosure builds closeness (Aron et al. 1997);
+   people underestimate how much partners like them ("liking gap", Boothby et al. 2018);
+   friendship takes time: ~50 h casual, 200+ h close friend (Hall 2018). */
+
+FRAMEWORKS.push({ id: 'loop', name: 'Conversation Loop', tagline: 'Ask → Follow → Share → Thread',
+  when: 'Any casual conversation: meeting strangers, parties, travel, colleagues at lunch.',
+  why: 'Conversations die when every question starts a new topic (the "interview loop"). Follow-up questions make people like you more, and sharing a small personal thing invites them to share back. Threading (grabbing a word from their answer) means you never run out of things to say.',
+  steps: [
+    { key: 'ask', label: 'Ask (open, not about work)', hint: '"What\'s been the best part of the trip so far?"' },
+    { key: 'follow', label: 'Follow (go deeper on THEIR answer)', hint: '"Wait, you hitchhiked? How did that start?" — at least 2 before changing topic.' },
+    { key: 'share', label: 'Share (a small personal piece)', hint: '"I\'d never dare. The most spontaneous thing I did was…"' },
+    { key: 'thread', label: 'Thread (grab a word, open the next door)', hint: 'Pick one word from what they said ("spontaneous", "Vietnam", "sister") and ask about it.' } ],
+  example: 'Ask: What brought you to this camp?\nThem: My friend dragged me, honestly.\nFollow: Ha, so are you having fun or plotting revenge?\nThem: Fun! I didn\'t expect to like Couchsurfing this much.\nShare: Same, I almost cancelled. I\'m usually the one in the corner with a plate of food.\nThread: What changed your mind about Couchsurfing?',
+  drill: 'Someone says "I just came back from three months in Vietnam." Run the loop twice out loud.' });
+
+Object.assign(DRILLS, {
+  opener: { title: 'Openers that aren\'t work', cat: 'convo', type: 'speak', mins: 2, secs: 45,
+    prompt: 'You walk up to a stranger at a Couchsurfing New Year camp. Say 3 different openers out loud — none about work or where they are from. Then the follow-up you would ask after each.',
+    why: '"What do you do?" gets a fact. "What\'s been the best part of the trip?" gets a story, and stories keep conversations alive.',
+    howto: ['Use the situation: the place, the food, the event', 'Ask about experiences or feelings, not facts', 'Smile on the first word'] },
+  followchain: { title: 'Follow-up Chain', cat: 'convo', type: 'speak', mins: 2, secs: 75, fw: 'loop',
+    prompt: 'A traveller says: "I just came back from three months in Vietnam." Ask 5 follow-up questions in a row, each building on what they might have answered. Share one small thing about yourself in the middle.',
+    why: 'Follow-up questions, not new topics, are what made people like their partner more in Huang et al. 2017.',
+    howto: ['Each question uses a word from their (imagined) answer', 'No topic jumps', 'One share in the middle'] },
+  sharefirst: { title: 'Share, then Ask', cat: 'convo', type: 'speak', mins: 2, secs: 60, fw: 'loop',
+    prompt: 'Do 3 "share-then-ask" pairs: say one small, honest thing about yourself, then ask the matching question. Example: "I almost didn\'t come tonight, I\'m terrible at parties. What made you come?"',
+    why: 'People mirror openness. If you only ask, they feel interviewed; if you share first, they share back.',
+    howto: ['Small and honest, not a life story', 'Then the matching question', 'Light tone, smile'] },
+  guess: { title: 'Playful Guesses', cat: 'convo', type: 'speak', mins: 2, secs: 45,
+    prompt: 'Make 3 playful guesses about a stranger ("You look like someone who plans trips in a spreadsheet"), each followed by "Am I right?" and a follow-up question.',
+    why: 'A playful guess is more fun than a question: if you are right they are impressed, if wrong they laugh and correct you, and either way the conversation goes on.',
+    howto: ['Kind, never about looks or body', 'Specific beats general', 'Be happy to be wrong'] },
+  teachme: { title: 'Teach Me (no football needed)', cat: 'convo', type: 'speak', mins: 2, secs: 45,
+    prompt: 'Ask someone to teach you about something you know nothing about (football, a music genre, their hobby): "I know zero about football. Convince me which team to support in 60 seconds." Then 2 curious follow-ups.',
+    why: 'You don\'t need to know their topic. People love being the expert, and your curiosity is the entertainment.',
+    howto: ['Admit you know nothing, with a smile', 'Ask "why" and "what\'s the best part"', 'React with real curiosity'] },
+  exit: { title: 'Exit + Keep in Touch', cat: 'convo', type: 'speak', mins: 2, secs: 30,
+    prompt: 'End a good conversation warmly and set up the next one: name a specific plan (walking tour, breakfast, the party tonight) and ask for their number or Instagram.',
+    why: 'Friendships need repeated time together. Leave every good conversation with a specific next step.',
+    howto: ['"I loved hearing about X"', 'One specific plan, not "let\'s hang out sometime"', '"What\'s the best way to reach you?"'] },
+  story_hand: { title: 'Story: the 3D-printed hand', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Tell the story of your bachelor thesis: designing a 3D-printed prosthetic hand. 45 seconds. Hook first, one honest or funny moment, end with what it meant to you.',
+    why: 'A ready story is your best conversation fuel. Hook → story → point, with one human moment.', howto: ['Hook in sentence 1', 'One specific detail or failure', 'End with a feeling, then ask them something related'] },
+  story_move: { title: 'Story: moving to Germany', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Tell the story of moving from India to Germany: one funny or surprising moment. 45 seconds. End with a question back to the listener.',
+    why: 'Every traveller at the camp relates to culture shock. This is your most shareable story.', howto: ['Start in the middle of a scene', 'One surprising detail', 'Ask: "What surprised you most when you travelled?"'] },
+  story_robot: { title: 'Story: building robots', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Explain what you build (robots, boards, medical tech) as a 45-second story a non-engineer would enjoy. No jargon. One moment where something went wrong.',
+    why: 'Your work is interesting when it is a story, not a job title.', howto: ['Analogy from daily life', 'A failure moment is gold', 'End with why you love it'] },
+  story_photo: { title: 'Story: one of your photos', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Pick one photo you took (e.g. from a trip) and tell the story behind the shot in 45 seconds. Then invite them to share a place that stayed with them.',
+    why: 'Showing a photo plus its story is an easy, natural way to start a real conversation on a trip.', howto: ['Where, when, what you felt', 'What almost went wrong', 'Hand the conversation back'] },
+  story_fail: { title: 'Story: a funny failure', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'humour',
+    prompt: 'Tell a short self-deprecating story: a time something went hilariously wrong. 45 seconds. Pause before the funny line.',
+    why: 'Laughing at yourself signals confidence and makes you approachable.', howto: ['Set the scene fast', 'Pause before the twist', 'Funny word at the very end'] },
+  couch: { title: 'Couchsurfer Conversation', cat: 'convo', type: 'coach', mins: 6,
+    why: 'Live practice with an AI traveller who behaves like a real person: short answers to boring questions, opens up when you follow up and share. At the end you get a scorecard.',
+    howto: ['Open with something that isn\'t work', 'Use the Conversation Loop', 'Tap End for your scorecard'] }
+});
+
+/* One conversation drill + one real-world mission per day */
+const CONVO = [
+  { talk: 'opener', mission: 'Ask one person a non-work question today: "What\'s the best thing that happened to you this week?"' },
+  { talk: 'followchain', mission: 'In one conversation today, ask 3 follow-up questions before you change topic.' },
+  { talk: 'story_hand', mission: 'Tell your 3D-printed-hand story to one person.' },
+  { talk: 'sharefirst', mission: 'Share one small personal thing before asking someone a question.' },
+  { talk: 'couch', mission: 'Ask someone to recommend something (food, film, place) and ask why they love it.' },
+  { talk: 'story_move', mission: 'Tell your moving-to-Germany story to a friend (a voice message counts).' },
+  { talk: 'guess', mission: 'Make one kind, playful guess about a colleague\'s weekend plans.' },
+  { talk: 'couch', mission: 'Ask someone: "What are you looking forward to this year?" and follow up twice.' },
+  { talk: 'story_robot', mission: 'Find out one thing someone is passionate about; ask 3 follow-ups.' },
+  { talk: 'teachme', mission: 'Ask someone to teach you about a hobby you know nothing about.' },
+  { talk: 'couch', mission: 'Have a 5-minute chat where you talk LESS than half the time.' },
+  { talk: 'story_photo', mission: 'Show someone one of your photos and tell the story behind it.' },
+  { talk: 'story_fail', mission: 'Tell a funny-failure story to a colleague and notice their reaction.' },
+  { talk: 'couch', mission: 'Join a group conversation and add one playful line or callback.' },
+  { talk: 'exit', mission: 'End one good conversation with a specific plan (coffee, walk, lunch).' },
+  { talk: 'couch', mission: 'Event prep: write your 5 stories as one-liners on a card; message one new contact.' }
+];
+
+const PERSONAS = [
+  { name: 'Lena', from: 'Hamburg, Germany', vibe: 'warm but reserved at first; a nurse who secretly writes poetry; opens up only after real follow-ups' },
+  { name: 'Mateo', from: 'Valencia, Spain', vibe: 'talkative, jokes a lot, loves football and paella, tends to interrupt; tests whether he can get a word in' },
+  { name: 'Aiko', from: 'Osaka, Japan', vibe: 'quiet, short answers, hikes alone, came to the camp to practise English; rewards patience and gentle curiosity' },
+  { name: 'Tom', from: 'Manchester, UK', vibe: 'dry sarcastic humour, works in a bakery, obsessed with music festivals; enjoys playful teasing' },
+  { name: 'Zofia', from: 'Kraków, Poland', vibe: 'energetic organiser type, volunteers for the camp, loves board games and history' },
+  { name: 'Karim', from: 'Lyon, France', vibe: 'philosophical, a bit sceptical, cycled across Europe last summer; likes deep questions, bored by small talk' },
+  { name: 'Priya', from: 'Toronto, Canada', vibe: 'friendly and curious, a dentist, first Couchsurfing event, a little nervous herself' },
+  { name: 'Jonas', from: 'Utrecht, Netherlands', vibe: 'tall, laid-back, climbs and builds furniture, minimal talker until you find his passion' }
+];
+
+/* Recurring mistakes the AI tags; the app drills the most frequent one until it disappears. */
+const HABITS = {
+  interview_loop: { label: 'Interview loop (new topic every question)', drill: 'followchain' },
+  no_follow_up: { label: 'Not enough follow-up questions', drill: 'followchain' },
+  no_sharing: { label: 'Not sharing about yourself', drill: 'sharefirst' },
+  monologue: { label: 'Talking too long without handing back', drill: 'shrink' },
+  work_only: { label: 'Only talking about work', drill: 'opener' },
+  buried_point: { label: 'Point buried (no answer first)', drill: 'lengths' },
+  missing_example: { label: 'No concrete example or detail', drill: 'spine' },
+  no_story: { label: 'Facts instead of a story', drill: 'spine' },
+  filler_start: { label: 'Starting with "so / um"', drill: 'nofill' },
+  rushed_ending: { label: 'Rushed or trailing ending', drill: 'pause' },
+  flat_voice: { label: 'Flat, monotone voice', drill: 'coffee' },
+  upspeak: { label: 'Upspeak (statements sound like questions)', drill: 'emph' },
+  low_energy: { label: 'Low energy / no smile in the voice', drill: 'treasure' }
+};
+
+const LEVELS = [[0, 'Rookie'], [150, 'Talker'], [400, 'Storyteller'], [800, 'Connector'], [1300, 'Charmer'], [2000, 'Room Owner']];
+const BADGES = [
+  { id: 'first', icon: '🎙️', name: 'First take', desc: 'Save your first recording' },
+  { id: 'streak3', icon: '🔥', name: 'On fire', desc: '3-day streak' },
+  { id: 'streak7', icon: '🌋', name: 'Unstoppable', desc: '7-day streak' },
+  { id: 'retry5', icon: '↻', name: 'Deliberate', desc: 'Retry the same prompt 5 times' },
+  { id: 'convo3', icon: '🗣️', name: 'Social', desc: '3 Couchsurfer conversations' },
+  { id: 'convo8', icon: '🌍', name: 'Couchsurfer', desc: 'Score 8+ in a Couchsurfer conversation' },
+  { id: 'stories', icon: '📚', name: 'Story bank', desc: 'Record all 5 stories' },
+  { id: 'missions5', icon: '🚀', name: 'Out there', desc: 'Complete 5 real-world missions' },
+  { id: 'habit', icon: '🧠', name: 'Second nature', desc: 'Break a habit: 3 clean sessions in a row' },
+  { id: 'day16', icon: '🏆', name: 'Sprint done', desc: 'Finish Day 16' }
+];

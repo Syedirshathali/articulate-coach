@@ -23,9 +23,26 @@ const DEFAULT = { startDate: dayStr(), completed: {}, sessions: [], scripts: [],
 let S = load();
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s ? deepMerge(structuredClone(DEFAULT), s) : structuredClone(DEFAULT); } catch { return structuredClone(DEFAULT); } }
 function deepMerge(a, b) { for (const k in b) a[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k]; return a; }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save locally: ' + e.message); } renderHeader(); Drive.scheduleSync(); }
+function save() { checkBadges(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save locally: ' + e.message); } renderHeader(); Drive.scheduleSync(); }
 
-const xp = () => Object.keys(S.completed).length * 20 + S.sessions.length * 5;
+const xp = () => Object.keys(S.completed).length * 20 + S.sessions.length * 5 + S.sessions.filter(x => x.mode === 'convo').length * 10 + (S.fixedHabits?.length || 0) * 50;
+const level = () => { const x = xp(); let i = 0; while (i + 1 < LEVELS.length && x >= LEVELS[i + 1][0]) i++; const next = LEVELS[i + 1]; return { n: i + 1, name: LEVELS[i][1], pct: next ? (x - LEVELS[i][0]) / (next[0] - LEVELS[i][0]) * 100 : 100, toNext: next ? next[0] - x : 0, nextName: next?.[1] }; };
+function earnedBadges() {
+  const ss = S.sessions, cv = ss.filter(x => x.mode === 'convo'), st = streak(), done = k => Object.keys(S.completed).filter(c => c.endsWith(':' + k)).length;
+  const stories = ['story_hand', 'story_move', 'story_robot', 'story_photo', 'story_fail'].every(id => ss.some(x => x.title === DRILLS[id].title));
+  const have = { first: ss.length > 0, streak3: st >= 3, streak7: st >= 7, retry5: ss.filter(x => x.retry).length >= 5, convo3: cv.length >= 3, convo8: cv.some(x => x.m.score >= 8),
+    stories, missions5: done('mission') >= 5, habit: (S.fixedHabits?.length || 0) > 0, day16: !!S.completed['d16:speak'] };
+  return BADGES.filter(b => have[b.id]);
+}
+function checkBadges() { S.badges ||= []; earnedBadges().forEach(b => { if (!S.badges.includes(b.id)) { S.badges.push(b.id); setTimeout(() => toast(`${b.icon} Badge unlocked: ${b.name}!`, 3500), 700); } }); }
+/* Habit loop: a tagged mistake stays active until 3 rated sessions in a row are clean of it. */
+function trackHabits(sess) {
+  const tags = sess.ai?.habit_tags; if (!tags || sess.habitsCounted) return; sess.habitsCounted = true;
+  S.habits ||= {}; S.fixedHabits ||= [];
+  tags.forEach(t => { const h = S.habits[t] ||= { count: 0, clean: 0 }; h.count++; h.clean = 0; h.fixed = false; h.last = Date.now(); });
+  Object.entries(S.habits).forEach(([t, h]) => { if (!tags.includes(t) && h.count > 0 && !h.fixed) { h.clean++; if (h.clean >= 3) { h.fixed = true; if (!S.fixedHabits.includes(t)) S.fixedHabits.push(t); setTimeout(() => toast(`🧠 Habit broken: ${HABITS[t]?.label}. +50 XP`, 4000), 400); } } });
+}
+const activeHabit = () => Object.entries(S.habits || {}).filter(([, h]) => !h.fixed).sort((a, b) => b[1].count - a[1].count)[0];
 function streak() {
   const days = new Set([...Object.values(S.completed), ...S.sessions.map(s => s.ts)].map(t => dayStr(new Date(t))));
   let d = new Date(), n = 0;
@@ -34,7 +51,7 @@ function streak() {
   return n;
 }
 function complete(key) { if (!S.completed[key]) { S.completed[key] = Date.now(); save(); toast('+20 XP'); } }
-function renderHeader() { $('#hStreak').textContent = '🔥 ' + streak(); $('#hXp').textContent = '⚡ ' + xp(); }
+function renderHeader() { $('#hStreak').textContent = '🔥 ' + streak(); $('#hXp').textContent = `⚡ ${xp()} · Lv${level().n}`; }
 
 /* IndexedDB for recordings (audio stays on the device; optionally copied to Drive) */
 const IDB = {
@@ -245,14 +262,23 @@ const G = {
     transcript: { type: 'STRING' }, word_count: { type: 'INTEGER' },
     fillers: { type: 'ARRAY', items: { type: 'OBJECT', properties: { word: { type: 'STRING' }, count: { type: 'INTEGER' } }, required: ['word', 'count'] } },
     filler_total: { type: 'INTEGER' }, clarity_score: { type: 'INTEGER' }, structure_score: { type: 'INTEGER' }, confidence_score: { type: 'INTEGER' },
-    strength: { type: 'STRING' }, fix: { type: 'STRING' }, structure_feedback: { type: 'STRING' }, better_version: { type: 'STRING' }, next_drill: { type: 'STRING' } },
-    required: ['transcript', 'word_count', 'fillers', 'filler_total', 'clarity_score', 'structure_score', 'confidence_score', 'strength', 'fix', 'structure_feedback', 'better_version', 'next_drill'] },
+    strength: { type: 'STRING' }, fix: { type: 'STRING' }, structure_feedback: { type: 'STRING' }, better_version: { type: 'STRING' }, next_drill: { type: 'STRING' },
+    did_well: { type: 'ARRAY', items: { type: 'STRING' } }, went_wrong: { type: 'ARRAY', items: { type: 'STRING' } },
+    framework_check: { type: 'ARRAY', items: { type: 'OBJECT', properties: { step: { type: 'STRING' }, done: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['step', 'done', 'note'] } },
+    corrected_version: { type: 'STRING' }, compared_to_last: { type: 'STRING' },
+    habit_tags: { type: 'ARRAY', items: { type: 'STRING', enum: Object.keys(HABITS) } } },
+    required: ['transcript', 'word_count', 'fillers', 'filler_total', 'clarity_score', 'structure_score', 'confidence_score', 'strength', 'fix', 'structure_feedback', 'better_version', 'next_drill', 'did_well', 'went_wrong', 'framework_check', 'corrected_version', 'compared_to_last', 'habit_tags'] },
   async analyzeSpeech(wav, ctx, A) {
     const prompt = `Task the speaker was given: ${ctx.task || 'free speech'}${ctx.fw ? `\nFramework to use: ${ctx.fw}` : ''}${ctx.reference ? `\nReference text he was reading:\n${ctx.reference}` : ''}
 Locally measured: duration ${fmt(A.span, 1)} s speaking span, ${A.pauseCount} pauses (${A.longPauses} long), pitch range ${fmt(A.pitchRange, 1)} semitones, pitch SD ${fmt(A.pitchSd, 1)} st.
 1) Transcribe the audio verbatim INCLUDING every filler (um, uh, erm, like, so, basically, actually, you know, kind of, I mean) and false starts.
 2) Count fillers. 3) Score 0-10: clarity (articulation/intelligibility), structure (did he follow the framework/answer the task), confidence (vocal certainty, downward endings).
-4) One specific strength, one specific fix (actionable next time), short structure feedback, a better spoken version of his weakest sentence, and which drill to do next. Be honest and concrete, not generic.`;
+4) One specific strength, one specific fix (actionable next time), short structure feedback, a better spoken version of his weakest sentence, and which drill to do next.
+5) did_well: 2-3 concrete things, quoting his words. went_wrong: 2-3 concrete problems, quoting his words.
+6) framework_check: ${ctx.fw ? 'for EACH step of the framework, was it present? note = what he said for it or what was missing' : 'judge against the best-fitting framework (PREP for answers, Hook-Story-Point for stories, Conversation Loop for conversational tasks) and name it in the first step'}.
+7) corrected_version: his full answer rewritten the way a great speaker would say it, same facts, following the framework, natural spoken English, similar length.
+8) compared_to_last: ${ctx.prev ? `his previous attempt at this task had: ${JSON.stringify(ctx.prev)}. Say concretely what improved, what did not, whether he applied the last fix.` : 'write "First attempt — baseline set."'}
+9) habit_tags: which recurring problems from the allowed list clearly occurred (empty list if none). Be honest and concrete, not generic; never invent strengths.`;
     return this.gen([{ inline_data: { mime_type: 'audio/wav', data: await blobB64(wav) } }, { text: prompt }], { schema: this.analyzeSchema, system: COACH_PERSONA, temp: 0.3 });
   }
 };
@@ -260,7 +286,7 @@ Locally measured: duration ${fmt(A.span, 1)} s speaking span, ${A.pauseCount} pa
 /* ───────────────────────── live coach (Gemini Live API over WebSocket) ───────────────────────── */
 class LiveCoach {
   constructor({ onText, onState, analyserCb }) { this.onText = onText; this.onState = onState; this.analyserCb = analyserCb; }
-  async start(instructions) {
+  async start(instructions, kickoff) {
     if (!G.ok()) throw new Error('Add your Gemini API key in Settings');
     if (!S.settings.liveModel) await G.autoPick();
     if (!S.settings.liveModel) throw new Error('No Live-capable model on this key. Use Lite mode.');
@@ -277,7 +303,7 @@ class LiveCoach {
     await new Promise((res, rej) => { this.ready = res; setTimeout(() => rej(new Error('Live setup timed out')), 12000); });
     this.mic = new Mic({ echoCancel: true, onChunk: (d, rate) => { if (this.ws?.readyState === 1) this.send({ realtimeInput: { audio: { data: b64(toPCM16(resample(d, rate, 16000)).buffer), mimeType: 'audio/pcm;rate=16000' } } }); } });
     await this.mic.start(); this.analyserCb?.(this.mic.analyser, this.outAn);
-    this.send({ clientContent: { turns: [{ role: 'user', parts: [{ text: 'Start the session now. Greet me briefly and begin.' }] }], turnComplete: true } });
+    this.send({ clientContent: { turns: [{ role: 'user', parts: [{ text: kickoff || 'Start the session now. Greet me briefly and begin.' }] }], turnComplete: true } });
     this.onState('live');
   }
   send(o) { this.ws?.send(JSON.stringify(o)); }
@@ -421,6 +447,8 @@ function renderResult(res, x, A, sess, wav, opts) {
   drawWave($('.cv-wave', res), x, A); drawSpec($('.cv-spec', res), x); drawPitch($('.cv-pitch', res), A);
   $('audio', res).src = URL.createObjectURL(wav);
   let ai = null;
+  const prev = [...S.sessions].reverse().find(p => p.title === sess.title && p.ai);
+  if (prev) opts.prev = { wpm: prev.m.wpm && Math.round(prev.m.wpm), fillersPerMin: prev.m.fillersPerMin && +prev.m.fillersPerMin.toFixed(1), structure: prev.m.structure, fix: prev.ai.fix, went_wrong: prev.ai.went_wrong };
   if (needsAI) G.analyzeSpeech(wav, opts, A).then(r => {
     ai = r; sess.ai = r; sess.m.clarity = r.clarity_score; sess.m.structure = r.structure_score; sess.m.confidence = r.confidence_score;
     if (!opts.words) { sess.m.words = r.word_count; if (A.span > 0) { sess.m.wpm = r.word_count / (A.span / 60); sess.m.artRate = r.word_count / (A.speakTime / 60); } }
@@ -431,15 +459,22 @@ function renderResult(res, x, A, sess, wav, opts) {
   }).catch(e => { $('.ai', res).innerHTML = `<div class="card small" style="color:var(--acc2)">${esc(e.message)}</div>`; });
   $('.save', res).onclick = async () => {
     sess.hasAudio = true; try { await IDB.put(sess.id, wav); } catch {}
-    S.sessions.push(sess); save(); opts.onDone?.(sess); toast('Saved · +5 XP');
+    S.sessions.push(sess); trackHabits(sess); save(); opts.onDone?.(sess); toast('Saved · +5 XP');
   };
-  $('.again', res).onclick = async () => { sess.hasAudio = true; try { await IDB.put(sess.id, wav); } catch {} sess.retry = true; S.sessions.push(sess); save(); res.innerHTML = '<p class="mut small" style="text-align:center">Saved. Apply the one fix and record again ↑</p>'; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('.again', res).onclick = async () => { sess.hasAudio = true; try { await IDB.put(sess.id, wav); } catch {} sess.retry = true; S.sessions.push(sess); trackHabits(sess); save(); res.innerHTML = '<p class="mut small" style="text-align:center">Saved. Apply the one fix and record again ↑</p>'; window.scrollTo({ top: 0, behavior: 'smooth' }); };
 }
 function feedbackCard(r) {
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   return `<div class="card fb"><div class="tag">Coach feedback</div>
+    ${r.compared_to_last ? `<p>📈 <b>vs last time:</b> ${esc(r.compared_to_last)}</p>` : ''}
+    ${r.did_well?.length ? `<p><b>👍 Did well</b></p><ul class="small">${li(r.did_well)}</ul>` : ''}
+    ${r.went_wrong?.length ? `<p><b>👎 Went wrong</b></p><ul class="small">${li(r.went_wrong)}</ul>` : ''}
+    ${r.framework_check?.length ? `<p><b>🧩 Framework check</b></p><ul class="small" style="list-style:none;padding-left:0">${r.framework_check.map(f => `<li>${f.done ? '✅' : '❌'} <b>${esc(f.step)}</b> — ${esc(f.note)}</li>`).join('')}</ul>` : ''}
+    ${r.habit_tags?.length ? `<p class="small">🔁 Habits spotted: ${r.habit_tags.map(t => `<span class="pill">${esc(HABITS[t]?.label || t)}</span>`).join(' ')}</p>` : ''}
     <p>✅ <b>Strength:</b> ${esc(r.strength)}</p><p>🔧 <b>Fix:</b> ${esc(r.fix)}</p><p>🧱 <b>Structure:</b> ${esc(r.structure_feedback)}</p>
     <p>✨ <b>Say it better:</b> <i>${esc(r.better_version)}</i></p><p>➡️ <b>Next drill:</b> ${esc(r.next_drill)}</p>
     ${r.fillers?.length ? `<p class="small mut">Fillers: ${r.fillers.map(f => `${esc(f.word)}×${f.count}`).join(', ')}</p>` : ''}
+    ${r.corrected_version ? `<details><summary class="small">✍️ How a great speaker would say it</summary><p class="small" style="white-space:pre-wrap">${esc(r.corrected_version)}</p><button class="btn sec" onclick="speak(this.previousElementSibling.textContent, 1)">🔊 Hear it</button></details>` : ''}
     <details><summary class="small">Transcript</summary><p class="small">${esc(r.transcript)}</p></details></div>`;
 }
 
@@ -453,6 +488,7 @@ function dayTasks(n) {
     { slot: 'drill', ic: '🏋️', title: 'Drill: ' + DRILLS[d.drill].title, sub: DRILLS[d.drill].mins + ' min' },
     { slot: 'learn', ic: '📖', title: lessonName(d.learn), sub: d.learn.startsWith('s:') ? 'Script Lab' : 'Lesson' },
     { slot: 'speak', ic: '🎤', title: sp ? 'Challenge: ' + sp.title : (d.speak.bench ? 'Benchmark recording' : 'Speaking challenge'), sub: `${mmss(sp ? sp.secs : d.speak.secs)} · recorded` } ];
+  const cv = CONVO[n - 1]; if (cv) t.push({ slot: 'talk', ic: '🗣️', title: 'Conversation: ' + DRILLS[cv.talk].title, sub: DRILLS[cv.talk].type === 'coach' ? 'Live practice + scorecard' : 'recorded · rated' }, { slot: 'mission', ic: '🚀', title: 'Real-world mission', sub: cv.mission });
   const f = focusDrill(n); if (f) t.push({ slot: 'focus', ic: '🎯', title: 'Your focus: ' + DRILLS[f].title, sub: 'From your assessment' });
   return t;
 }
@@ -465,8 +501,11 @@ function viewToday() {
   M().innerHTML = `
     ${!S.assessment ? `<div class="card tap" onclick="location.hash='#/assess'"><div class="ic">🧪</div><div class="grow"><div class="title">Take the voice assessment (4 min)</div><div class="mut small">Builds your personal plan from your waveform, pitch, pace and fillers</div></div><div class="chev">›</div></div>` : ''}
     <p class="mut small">Calendar day ${calendarDay()} of ${PLAN.length} · sprint ends ${end.toDateString().slice(4, 10)}</p>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${done / tasks.length * 100}%"><span>${done}/${tasks.length}</span></div>
+      <div class="grow"><div class="title">Lv ${level().n} · ${esc(level().name)}</div><div class="bar" style="margin:6px 0"><i style="width:${level().pct}%"></i></div><div class="mut small">${level().nextName ? `${level().toNext} XP to ${esc(level().nextName)}` : 'Max level'} · 🏅 ${earnedBadges().length}/${BADGES.length} badges</div></div></div>
+    ${(() => { const h = activeHabit(); if (!h) return ''; const H = HABITS[h[0]]; return H ? `<div class="card tap" onclick="location.hash='#/drill/${H.drill}'"><div class="ic">🔁</div><div class="grow"><div class="title">Habit to break: ${esc(H.label)}</div><div class="mut small">Seen ${h[1].count}× · clean streak ${h[1].clean}/3 · tap for the fix drill</div></div><div class="chev">›</div></div>` : ''; })()}
     <h1>Day ${n}: ${esc(d.theme)}</h1>
-    <div class="bar"><i style="width:${done / tasks.length * 100}%"></i></div><p class="mut small">${done}/${tasks.length} done · ~${tasks.length * 4} min</p>
+    <div class="bar"><i style="width:${done / tasks.length * 100}%"></i></div><p class="mut small">${done}/${tasks.length} done · ~${tasks.length * 4} min · daily goal: every card (+${tasks.length * 20} XP)</p>
     ${tasks.map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('')}
     ${S.planNote ? `<div class="card"><div class="tag">Your plan</div><p class="small">${esc(S.planNote)}</p></div>` : ''}
     <h2>Quick practice</h2>
@@ -487,6 +526,8 @@ function viewDay(n) {
 function viewTask(n, slot) {
   const d = PLAN[n - 1], key = `d${n}:${slot}`, back = `<p><a href="#/today" class="mut">‹ Day ${n}</a></p>`;
   const done = () => { complete(key); setTimeout(() => go('today'), 600); };
+  if (slot === 'talk') return runDrill(CONVO[n - 1].talk, { key, back, done });
+  if (slot === 'mission') return viewMission(n, key, back);
   if (slot === 'warm' || slot === 'drill' || slot === 'focus') return runDrill(slot === 'focus' ? focusDrill(n) : d[slot], { key, back, done });
   if (slot === 'learn') {
     if (d.learn === 'review') return viewReview(back, done);
@@ -528,6 +569,11 @@ function runDrill(id, { key, back = '', done } = {}) {
     };
     return;
   }
+  if (D.type === 'coach') {
+    M().innerHTML = head + `<button class="btn wide gc">🗣️ Start Couchsurfer conversation</button>`;
+    $('.gc').onclick = () => { S._coachTask = key || null; location.hash = '#/coach/couch'; };
+    return;
+  }
   let body = '', opts = { title: D.title, taskKey: key, onDone: () => fin() };
   if (D.type === 'sustain') { body = `<div class="card"><p class="big">"${D.sound}"</p></div>`; opts = { ...opts, mode: 'sustain', secs: 60 }; }
   if (D.type === 'glide') { body = `<div class="card"><p class="big">↗ ooo ↘</p></div>`; opts = { ...opts, mode: 'glide', secs: 30 }; }
@@ -543,6 +589,7 @@ function runDrill(id, { key, back = '', done } = {}) {
   if (D.type === 'speak') {
     const topic = D.topic === 'random' ? pick(TOPICS) : D.topic === 'word' ? 'Your word: ' + pick(RANDOM_WORDS).toUpperCase() : D.prompt;
     body = `<div class="card"><div class="tag">Your prompt</div><p style="font-size:19px" class="tp">${esc(topic)}</p><button class="btn sec rr">🎲 New prompt</button></div>`;
+    const dfw = FRAMEWORKS.find(f => f.id === D.fw); if (dfw) opts.fw = `${dfw.name}: ${dfw.steps.map(x => x.label).join(' → ')}`;
     opts = { ...opts, mode: 'speak', secs: D.secs + 30, task: `${D.title}: ${topic}`, lights: [D.secs * 0.75, D.secs, D.secs + 15] };
   }
   M().innerHTML = head + body + '<div id="rec"></div>';
@@ -579,8 +626,8 @@ function viewLearn() {
     <h2>Voice science</h2>${VOICE.map(v => `<div class="card tap" onclick="location.hash='#/lesson/v:${v.id}'"><div class="ic">${v.icon}</div><div class="grow"><div class="title">${esc(v.name)}</div></div><div class="chev">›</div></div>`).join('')}`;
 }
 function viewDrills() {
-  const cats = { breath: 'Breath', resonance: 'Resonance', artic: 'Articulation', pace: 'Pace', pause: 'Pause', pitch: 'Pitch', emph: 'Emphasis', fillers: 'Fillers', impromptu: 'Impromptu', story: 'Story', humour: 'Humour' };
-  M().innerHTML = `<h1>All drills</h1>` + Object.entries(cats).map(([c, n]) => { const ds = Object.entries(DRILLS).filter(([, d]) => d.cat === c); return ds.length ? `<h2>${n}</h2>` + ds.map(([id, d]) => `<div class="card tap" onclick="location.hash='#/drill/${id}'"><div class="ic">${{ guided: '🧘', sustain: '⏳', glide: '🎵', read: '📄', speak: '🎤' }[d.type]}</div><div class="grow"><div class="title">${esc(d.title)}</div><div class="mut small">${d.mins} min · ${d.type}</div></div><div class="chev">›</div></div>`).join('') : ''; }).join('');
+  const cats = { breath: 'Breath', resonance: 'Resonance', artic: 'Articulation', pace: 'Pace', pause: 'Pause', pitch: 'Pitch', emph: 'Emphasis', fillers: 'Fillers', impromptu: 'Impromptu', convo: 'Conversation', story: 'Story', humour: 'Humour' };
+  M().innerHTML = `<h1>All drills</h1>` + Object.entries(cats).map(([c, n]) => { const ds = Object.entries(DRILLS).filter(([, d]) => d.cat === c); return ds.length ? `<h2>${n}</h2>` + ds.map(([id, d]) => `<div class="card tap" onclick="location.hash='#/drill/${id}'"><div class="ic">${{ guided: '🧘', sustain: '⏳', glide: '🎵', read: '📄', speak: '🎤' }[d.type] || '🗣️'}</div><div class="grow"><div class="title">${esc(d.title)}</div><div class="mut small">${d.mins} min · ${d.type}</div></div><div class="chev">›</div></div>`).join('') : ''; }).join('');
 }
 function viewStudio() {
   M().innerHTML = `<h1>Free record</h1><label>What are you practising? (optional, helps the feedback)</label><input class="tk" placeholder="e.g. 2-min conference intro, using PREP">
@@ -637,70 +684,136 @@ function viewPrompter(id) {
 }
 
 /* Coach (voice conversation) */
-function viewCoach() {
-  const modes = [['teach', 'Teach me a framework'], ['drill', 'Run a speaking drill'], ['interview', 'Mock interview / Q&A'], ['chat', 'Casual chat — help me be funnier'], ['custom', 'Custom']];
+function scoreCard(r, m) {
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+  return `<div class="card fb"><div class="tag">Conversation scorecard</div>
+    <div class="chips"><div class="chip ${m.score >= 8 ? 'good' : m.score >= 6 ? 'meh' : 'bad'}"><small>Score</small><b>${m.score}/10</b></div>
+      <div class="chip ${m.followUps >= 3 ? 'good' : 'meh'}"><small>Follow-ups</small><b>${m.followUps}</b></div>
+      <div class="chip ${m.topicJumps <= 2 ? 'good' : 'bad'}"><small>Topic jumps</small><b>${m.topicJumps}</b></div>
+      <div class="chip ${m.shares >= 2 ? 'good' : 'meh'}"><small>You shared</small><b>${m.shares}×</b></div>
+      <div class="chip ${m.talkShare >= 35 && m.talkShare <= 60 ? 'good' : 'meh'}"><small>Your talk time</small><b>${m.talkShare}%</b></div></div>
+    ${r.compared_to_last ? `<p>📈 <b>vs last time:</b> ${esc(r.compared_to_last)}</p>` : ''}
+    <p><b>👍 Did well</b></p><ul class="small">${li(r.did_well)}</ul><p><b>👎 Went wrong</b></p><ul class="small">${li(r.went_wrong)}</ul>
+    ${r.framework_check?.length ? `<p><b>🧩 Conversation Loop</b></p><ul class="small" style="list-style:none;padding-left:0">${r.framework_check.map(f => `<li>${f.done ? '✅' : '❌'} <b>${esc(f.step)}</b> — ${esc(f.note)}</li>`).join('')}</ul>` : ''}
+    ${r.missed_moments?.length ? `<p><b>🎯 Missed moments</b></p>${r.missed_moments.map(x => `<div class="small" style="margin:6px 0;padding:8px;background:var(--card2);border-radius:10px">They: <i>${esc(x.they_said)}</i><br>You: <i>${esc(x.you_said)}</i><br>✨ Better: <b>${esc(x.better)}</b></div>`).join('')}` : ''}
+    ${r.habit_tags?.length ? `<p class="small">🔁 Habits spotted: ${r.habit_tags.map(t => `<span class="pill">${esc(HABITS[t]?.label || t)}</span>`).join(' ')}</p>` : ''}
+    <p>🔁 <b>Make it second nature — say this 5× out loud:</b><br><i>${esc(r.practice_line)}</i></p>
+    <button class="btn sec" onclick="speak(${esc(JSON.stringify(r.practice_line || ''))}, 1)">🔊 Hear it</button>
+    <p>➡️ <b>Next time:</b> ${esc(r.next_time)}</p></div>`;
+}
+const CONVO_SCHEMA = { type: 'OBJECT', properties: {
+  overall_score: { type: 'INTEGER' }, follow_ups: { type: 'INTEGER' }, topic_jumps: { type: 'INTEGER' }, self_shares: { type: 'INTEGER' },
+  did_well: { type: 'ARRAY', items: { type: 'STRING' } }, went_wrong: { type: 'ARRAY', items: { type: 'STRING' } },
+  framework_check: { type: 'ARRAY', items: { type: 'OBJECT', properties: { step: { type: 'STRING' }, done: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['step', 'done', 'note'] } },
+  missed_moments: { type: 'ARRAY', items: { type: 'OBJECT', properties: { they_said: { type: 'STRING' }, you_said: { type: 'STRING' }, better: { type: 'STRING' } }, required: ['they_said', 'you_said', 'better'] } },
+  habit_tags: { type: 'ARRAY', items: { type: 'STRING', enum: Object.keys(HABITS) } },
+  compared_to_last: { type: 'STRING' }, practice_line: { type: 'STRING' }, next_time: { type: 'STRING' } },
+  required: ['overall_score', 'follow_ups', 'topic_jumps', 'self_shares', 'did_well', 'went_wrong', 'framework_check', 'missed_moments', 'habit_tags', 'compared_to_last', 'practice_line', 'next_time'] };
+
+function viewCoach(preset) {
+  const modes = [['couch', '🌍 Couchsurfer: practise a real conversation'], ['chat', 'Casual chat — help me be funnier'], ['teach', 'Teach me a framework'], ['drill', 'Run a speaking drill'], ['interview', 'Mock interview / Q&A'], ['custom', 'Custom']];
   const voices = [['Puck', 'Upbeat'], ['Fenrir', 'Excitable'], ['Achird', 'Friendly'], ['Zephyr', 'Bright'], ['Sadachbia', 'Lively'], ['Laomedeia', 'Upbeat'], ['Aoede', 'Breezy'], ['Kore', 'Firm'], ['Charon', 'Informative'], ['Orus', 'Firm']];
-  M().innerHTML = `<h1>🎙️ Coach Ari</h1><p class="mut small">Talk out loud. Coach teaches frameworks, runs drills and gives feedback by voice.</p>
-    <div class="card"><label>Session</label><select class="md">${modes.map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+  M().innerHTML = `<h1>🎙️ Coach Ari</h1><p class="mut small">Talk out loud. Couchsurfer mode puts you in a conversation with a traveller at a New Year camp; tap End for your scorecard.</p>
+    <div class="card"><label>Session</label><select class="md">${modes.map(([k, v]) => `<option value="${k}" ${preset === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <div class="cu" hidden><label>What should the coach do?</label><textarea class="ct" placeholder="e.g. Grill me on my PostureMeister study like a reviewer"></textarea></div>
     <div class="grid2"><div><label>Mode</label><select class="lm"><option value="live">Live (natural voice)</option><option value="lite">Lite (cheapest)</option></select></div>
     <div><label>Voice (Live)</label><select class="vc">${voices.map(([k, v]) => `<option value="${k}" ${S.settings.voice === k ? 'selected' : ''}>${k} · ${v}</option>`).join('')}</select></div></div>
     <p class="mut small lmh"></p></div>
-    <canvas class="cv-live"></canvas><div class="chat"></div>
-    <div class="row" style="margin-top:10px"><button class="btn startb">Start session</button><button class="btn bad stopb" hidden>End</button><button class="btn sec ptt" hidden>🎤 Hold to talk</button></div>`;
+    <div class="who"></div><canvas class="cv-live"></canvas><div class="chat"></div>
+    <div class="row" style="margin-top:10px"><button class="btn startb">Start session</button><button class="btn bad stopb" hidden>End & score</button><button class="btn sec ptt" hidden>🎤 Hold to talk</button></div><div class="sc"></div>`;
   const hint = () => $('.lmh').textContent = $('.lm').value === 'live'
-    ? 'Live: real-time conversation with a natural Gemini voice; you can interrupt it. All processing happens on Google\'s side, so it is light on the phone. Uses your Gemini key (Live API).'
-    : 'Lite: tap to talk; Gemini replies in text and your phone\'s built-in voice reads it. Lowest cost and data, works on any phone.';
+    ? 'Live: real-time conversation with a natural Gemini voice; you can interrupt it. Processing happens on Google\'s side, so it is light on the phone.'
+    : 'Lite: hold to talk; Gemini replies in text and your phone\'s voice reads it. Lowest cost, works on any phone.';
   $('.lm').onchange = hint; hint();
   $('.md').onchange = () => $('.cu').hidden = $('.md').value !== 'custom';
   $('.vc').onchange = () => { S.settings.voice = $('.vc').value; save(); };
-  const chat = $('.chat'); let cur = null;
-  const add = (who, t) => { if (who === 'turn') { cur = null; return; } if (!cur || cur.dataset.w !== who) { cur = document.createElement('div'); cur.className = 'msg ' + who; cur.dataset.w = who; chat.append(cur); } cur.textContent += t; chat.scrollTop = 1e9; };
+  const chat = $('.chat'); let cur = null, log = [], persona = null;
+  const add = (who, t) => {
+    if (who === 'turn') { cur = null; return; }
+    if (!cur || cur.dataset.w !== who) { cur = document.createElement('div'); cur.className = 'msg ' + who; cur.dataset.w = who; chat.append(cur); log.push({ who, text: '' }); }
+    cur.textContent += t; log[log.length - 1].text += t; chat.scrollTop = 1e9;
+  };
   const instr = () => {
     const m = $('.md').value, fws = FRAMEWORKS.map(f => f.name).join(', '), focus = S.focus?.length ? `His assessment shows these focus areas: ${S.focus.map(f => f.label).join(', ')}.` : '';
+    if (m === 'couch') return `ROLE-PLAY. Forget the coach role completely. You are ${persona.name} from ${persona.from}, a guest at a Couchsurfing New Year winter camp. Personality: ${persona.vibe}. You are standing near him at the welcome evening with a drink.
+Behave like a REAL person, not an assistant: give short, plain answers to generic questions like "what do you do" or "where are you from"; open up with stories and warmth when he asks follow-up questions, shares something personal, makes a playful guess or is funny. Sometimes ask him something back, sometimes don't. Don't carry the conversation for him and never give advice or feedback. Speak casually, with short turns (1-3 sentences). Invent consistent details about your life. Start with a short natural line, like reacting to the room.`;
     const day = PLAN[currentDay() - 1];
     return focus + ` Today in his 16-day plan: "${day.theme}". ` + ({
       teach: `Teach one framework (start with today's if relevant, else ask which: ${fws}). Explain in 3 sentences, give a tiny example, then make him do it out loud on a topic you pick. Give feedback, then have him do it again better.`,
-      drill: 'Run rapid speaking drills: give a topic, he speaks 30-60 s, you give one strength and one fix, then the next drill. Mix: Just a Minute (no fillers), PREP answers, emphasis shifts, explain-like-I\'m-10.',
+      drill: 'Run rapid speaking drills: give a topic, he speaks 30-60 s, you give one strength and one fix, then the next drill. Mix: Just a Minute (no fillers), PREP answers, follow-up chains, share-then-ask, explain-like-I\'m-10.',
       interview: 'Act as an interviewer/conference Q&A audience. Ask one tough question at a time about his work (medical tech / embedded hardware / PhD). After each answer, coach briefly on structure (answer first), then ask the next.',
-      chat: 'Have a relaxed, funny casual conversation. Coach him to be lighter: observational humour, rule-of-three twists, callbacks, playful exaggeration. Model it yourself, then nudge him to try.',
+      chat: 'Have a relaxed, funny casual conversation. Coach him to be lighter: observational humour, rule-of-three twists, callbacks, playful guesses. Model it yourself, then nudge him to try.',
       custom: $('.ct').value || 'Coach him on whatever he asks.' }[m]);
   };
-  let coach = null, stopDraw = null, liteHist = [];
-  const end = () => { coach?.stop(); coach = null; stopDraw?.(); speechSynthesis.cancel(); if (!$('.startb')) return; $('.startb').hidden = false; $('.stopb').hidden = true; $('.ptt').hidden = true; };
-  $('.stopb').onclick = end;
+  let coach = null, stopDraw = null, liteHist = [], ended = false;
+  const scoreIt = async () => {
+    const turns = log.filter(l => l.text.trim() && !/^Connecting|^⚠️/.test(l.text));
+    if (turns.filter(t => t.who === 'me').length < 2 || !G.ok()) return;
+    const mode = $('.md').value, wc = w => countWords(turns.filter(t => t.who === w).map(t => t.text).join(' '));
+    const talkShare = Math.round(100 * wc('me') / Math.max(1, wc('me') + wc('ai')));
+    const title = mode === 'couch' ? 'Couchsurfer conversation' : 'Coach: ' + mode;
+    const prev = [...S.sessions].reverse().find(p => p.mode === 'convo' && p.title === title);
+    const sc = $('.sc'); sc.innerHTML = '<div class="card mut">Scoring your conversation…</div>';
+    try {
+      const r = await G.gen([{ text: `Transcript of a spoken ${mode === 'couch' ? `practice conversation at a Couchsurfing camp (partner: ${persona.name}, ${persona.vibe})` : 'coaching session'}. "ME" is the learner; rate only ME. ME talked ${talkShare}% of the words.
+${turns.map(t => `${t.who === 'me' ? 'ME' : 'PARTNER'}: ${t.text.trim()}`).join('\n')}
+
+Rate ME like an honest social-skills coach, quoting his actual words. overall_score 0-10 for how well he built connection (curiosity, follow-ups, sharing, warmth, humour, balance). Count follow_ups (questions that build on the partner's last answer), topic_jumps (new unrelated questions), self_shares (personal things he shared). framework_check: the 4 steps of the Conversation Loop (Ask open non-work question, Follow up, Share, Thread). missed_moments: up to 3 moments where the partner offered a hook he ignored, with the exact better line. practice_line: ONE line pattern he should repeat 5 times to make it automatic. compared_to_last: ${prev ? `previous session: score ${prev.m.score}, follow-ups ${prev.m.followUps}, talk ${prev.m.talkShare}%, last advice "${prev.ai?.next_time}". Say what improved and what did not.` : '"First conversation — baseline set."'} Allowed habit tags only.` }], { schema: CONVO_SCHEMA, system: COACH_PERSONA, temp: 0.3 });
+      const m = { score: r.overall_score, followUps: r.follow_ups, topicJumps: r.topic_jumps, shares: r.self_shares, talkShare, turns: turns.length };
+      const sess = { id: uid(), ts: Date.now(), title, mode: 'convo', m, ai: r, partner: persona?.name, transcript: turns };
+      S.sessions.push(sess); trackHabits(sess);
+      if (S._coachTask) { const k = S._coachTask; S._coachTask = null; complete(k); }
+      save(); sc.innerHTML = scoreCard(r, m); toast('Conversation saved · +15 XP');
+      if (S.settings.coachVoice !== false) speak(`You scored ${r.overall_score} out of 10. ${r.next_time}`, 1.05);
+    } catch (e) { sc.innerHTML = `<div class="card small" style="color:var(--acc2)">${esc(e.message)}</div>`; }
+  };
+  const end = (score = false) => {
+    if (ended) return; ended = true;
+    coach?.stop(); coach = null; stopDraw?.(); speechSynthesis.cancel();
+    if (!$('.startb')) return;
+    $('.startb').hidden = false; $('.stopb').hidden = true; $('.ptt').hidden = true;
+    if (score) scoreIt();
+  };
+  $('.stopb').onclick = () => end(true);
   $('.startb').onclick = async () => {
     if (!G.ok()) return toast('Add your Gemini key in Settings first');
+    ended = false; log = []; chat.innerHTML = ''; $('.sc').innerHTML = ''; cur = null;
+    persona = pick(PERSONAS);
+    $('.who').innerHTML = $('.md').value === 'couch' ? `<div class="card small">🧳 You meet <b>${esc(persona.name)}</b> from ${esc(persona.from)}. Open with something that isn't work.</div>` : '';
     $('.startb').hidden = true; $('.stopb').hidden = false;
     if ($('.lm').value === 'live') {
-      add('ai', 'Connecting…'); add('turn');
-      coach = new LiveCoach({ onText: add, onState: s => { if (s === 'closed') end(); },
+      coach = new LiveCoach({ onText: add, onState: s => { if (s === 'closed') end(log.some(l => l.who === 'me')); },
         analyserCb: (inA, outA) => { stopDraw = drawLive($('.cv-live'), inA, (c, w, h) => { const b = new Float32Array(outA.fftSize); outA.getFloatTimeDomainData(b); c.strokeStyle = '#ffb547'; c.beginPath(); for (let i = 0; i < b.length; i += 2) { const x = i / b.length * w, y = h / 2 + b[i] * h * 0.9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }); } });
-      try { await coach.start(instr()); } catch (e) { toast(e.message, 5000); add('ai', '⚠️ ' + e.message + ' — try Lite mode.'); add('turn'); end(); }
+      try { await coach.start(instr(), $('.md').value === 'couch' ? 'You are at the camp now. Say your first short line.' : null); }
+      catch (e) { toast(e.message, 5000); add('ai', '⚠️ ' + e.message + ' — try Lite mode.'); add('turn'); end(); }
     } else {
       liteHist = []; $('.ptt').hidden = false;
-      const reply = async parts => {
+      const isCouch = $('.md').value === 'couch';
+      // Lite turn: audio in → {heard, reply} out
+      const turn = async parts => {
         liteHist.push({ role: 'user', parts });
-        const body = { contents: liteHist, systemInstruction: { parts: [{ text: COACH_PERSONA + '\n' + instr() + '\nYour replies are read aloud by a phone voice: max 3 short sentences, no markdown, no emojis. If the user turn is audio, first react to what he said and how he said it.' }] }, generationConfig: { temperature: 0.8 } };
         if (!S.settings.model) await G.autoPick();
-        const r = await fetch(`${G.base}/models/${S.settings.model}:generateContent`, { method: 'POST', headers: G.hdr(), body: JSON.stringify(body) });
-        if (!r.ok) throw new Error(r.status === 429 ? 'Free-tier limit hit, wait a minute' : 'Gemini ' + r.status);
-        const t = (await r.json()).candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '…';
-        liteHist.push({ role: 'model', parts: [{ text: t }] }); add('ai', t); add('turn'); speak(t, 1.05);
-        // keep only recent turns: older audio is the expensive part
-        liteHist = liteHist.slice(-10).map((m, i, a) => i < a.length - 2 ? { role: m.role, parts: m.parts.filter(p => p.text) .length ? m.parts.filter(p => p.text) : [{ text: '(spoken turn)' }] } : m);
+        const sys = (isCouch ? '' : COACH_PERSONA + '\n') + instr() + '\nYour reply is read aloud by a phone voice: max 3 short sentences, no markdown, no emojis.';
+        const body = { contents: liteHist, systemInstruction: { parts: [{ text: sys }] }, generationConfig: { temperature: 0.8, responseMimeType: 'application/json',
+          responseSchema: { type: 'OBJECT', properties: { heard: { type: 'STRING' }, reply: { type: 'STRING' } }, required: ['heard', 'reply'] } } };
+        const res = await fetch(`${G.base}/models/${S.settings.model}:generateContent`, { method: 'POST', headers: G.hdr(), body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(res.status === 429 ? 'Free-tier limit hit, wait a minute' : 'Gemini ' + res.status);
+        const j = JSON.parse((await res.json()).candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '{}');
+        if (j.heard) { add('me', j.heard); add('turn'); }
+        liteHist[liteHist.length - 1] = { role: 'user', parts: [{ text: j.heard || '(started)' }] }; // keep history as text: cheap
+        liteHist.push({ role: 'model', parts: [{ text: j.reply || '…' }] }); add('ai', j.reply || '…'); add('turn'); speak(j.reply || '', 1.05);
+        liteHist = liteHist.slice(-16);
       };
-      try { await reply([{ text: 'Start the session. Greet me in one line and give me my first task.' }]); } catch (e) { toast(e.message); end(); return; }
+      try { await turn([{ text: isCouch ? 'You are at the camp now. Say your first short line. heard = "".' : 'Start the session. Greet me in one line and give me my first task. heard = "".' }]); } catch (e) { toast(e.message); end(); return; }
       let mic = null;
       const down = async e => { e.preventDefault(); if (mic) return; speechSynthesis.cancel(); mic = new Mic(); try { await mic.start(); } catch { mic = null; return toast('Mic blocked'); } stopDraw = drawLive($('.cv-live'), mic.analyser); $('.ptt').textContent = '🔴 Release to send'; };
       const up = async e => { e.preventDefault(); if (!mic) return; const m = mic; mic = null; stopDraw?.(); $('.ptt').textContent = '🎤 Hold to talk';
         const { samples, rate } = m.stop(); if (samples.length < rate * 0.5) return; const x = resample(samples, rate, 16000);
-        add('me', '🎤 (' + fmt(x.length / 16000, 1) + ' s)'); add('turn');
-        try { await reply([{ inline_data: { mime_type: 'audio/wav', data: await blobB64(wavBlob(x, 16000)) } }, { text: '(my spoken reply)' }]); } catch (err) { toast(err.message); } };
+        try { await turn([{ inline_data: { mime_type: 'audio/wav', data: await blobB64(wavBlob(x, 16000)) } }, { text: '(my spoken turn — transcribe it into "heard")' }]); } catch (err) { toast(err.message); } };
       const b = $('.ptt'); b.onpointerdown = down; b.onpointerup = up; b.onpointerleave = up; b.oncontextmenu = e => e.preventDefault();
     }
   };
-  window.addEventListener('hashchange', end, { once: true });
+  window.addEventListener('hashchange', () => end(false), { once: true });
 }
 
 /* Assessment → personalised plan */
@@ -757,10 +870,13 @@ function viewProgress(host = M()) {
   const charts = [['Pace', 'wpm', ser(sp, 'wpm'), [S.settings.targetWpm - 15, S.settings.targetWpm + 15]], ['Fillers', '/min', ser(sp, 'fillersPerMin'), [0, 3]], ['Pitch variation (speech)', 'st SD', ser(sp, 'pitchSd'), [2.5, 4]], ['Clarity (Gemini)', '/10', ser(sp, 'clarity'), [8, 10]],
     ['Pauses', '/min', ser(sp, 'pausesPerMin'), null], ['Longest "aah"', 's', ser(ss.filter(s => s.mode === 'sustain'), 'longest'), null], ['Siren range', 'st', ser(ss.filter(s => s.mode === 'glide'), 'glideRange'), null]];
   host.innerHTML = `${host === M() ? '<h1>Progress</h1>' : ''}<div class="chips"><div class="chip"><small>Streak</small><b>🔥 ${streak()}</b></div><div class="chip"><small>XP</small><b>⚡ ${xp()}</b></div><div class="chip"><small>Recordings</small><b>${ss.length}</b></div><div class="chip"><small>Tasks done</small><b>${Object.keys(S.completed).length}</b></div></div>
+    <div class="card"><div class="tag">Badges</div><div class="chips">${BADGES.map(b => { const has = (S.badges || []).includes(b.id); return `<div class="chip" style="opacity:${has ? 1 : .35}"><small>${esc(b.desc)}</small><b>${b.icon} ${esc(b.name)}</b></div>`; }).join('')}</div></div>
+    ${Object.keys(S.habits || {}).length ? `<div class="card"><div class="tag">Habits (3 clean sessions in a row = broken)</div>${Object.entries(S.habits).map(([t, h]) => `<p class="small">${h.fixed ? '✅' : '🔁'} ${esc(HABITS[t]?.label || t)} <span class="mut">· seen ${h.count}× · clean ${Math.min(h.clean, 3)}/3</span></p>`).join('')}</div>` : ''}
+    <div class="card"><canvas class="cv-chart" id="chc"></canvas></div>
     ${charts.map((c, i) => `<div class="card"><canvas class="cv-chart" id="ch${i}"></canvas></div>`).join('')}
-    ${host === M() ? `<h2>History</h2>${[...ss].reverse().slice(0, 30).map(s => `<div class="card small"><b>${esc(s.title)}</b> <span class="mut">${new Date(s.ts).toLocaleString()}</span><br>${s.m.wpm ? fmt(s.m.wpm) + ' wpm · ' : ''}${s.m.fillersPerMin != null ? fmt(s.m.fillersPerMin, 1) + ' fillers/min · ' : ''}${s.mode === 'sustain' ? fmt(s.m.longest, 1) + ' s hold' : fmt(s.m.pitchRange, 1) + ' st range'}${s.ai ? `<details><summary>Feedback</summary>${feedbackCard(s.ai)}</details>` : ''}</div>`).join('')}
+    ${host === M() ? `<h2>History</h2>${[...ss].reverse().slice(0, 30).map(s => `<div class="card small"><b>${esc(s.title)}</b> <span class="mut">${new Date(s.ts).toLocaleString()}</span><br>${s.m.wpm ? fmt(s.m.wpm) + ' wpm · ' : ''}${s.m.fillersPerMin != null ? fmt(s.m.fillersPerMin, 1) + ' fillers/min · ' : ''}${s.mode === 'convo' ? `score ${s.m.score}/10 · ${s.m.followUps} follow-ups · you talked ${s.m.talkShare}%` : s.mode === 'sustain' ? fmt(s.m.longest, 1) + ' s hold' : fmt(s.m.pitchRange, 1) + ' st range'}${s.ai ? `<details><summary>Feedback</summary>${s.mode === 'convo' ? scoreCard(s.ai, s.m) : feedbackCard(s.ai)}</details>` : ''}</div>`).join('')}
       <button class="btn sec wide" onclick="location.hash='#/assess'">🧪 Retake assessment</button>` : ''}`;
-  requestAnimationFrame(() => charts.forEach((c, i) => drawChart($('#ch' + i), c[2], { label: c[0], unit: c[1], band: c[3] })));
+  requestAnimationFrame(() => { charts.forEach((c, i) => drawChart($('#ch' + i), c[2], { label: c[0], unit: c[1], band: c[3] })); drawChart($('#chc'), ser(ss.filter(x => x.mode === 'convo'), 'score'), { label: 'Conversation score', unit: '/10', band: [8, 10] }); });
 }
 
 /* Settings + Claude bridge */
@@ -819,8 +935,20 @@ function claudeRequest(text) {
   return { schema: 'articulate.claude-request/1', createdAt: new Date().toISOString(), app: { name: 'Articulate', files: ['index.html', 'styles.css', 'content.js', 'app.js', 'sw.js', 'manifest.webmanifest'] },
     userRequest: text || '(none — review my progress and propose improvements to my plan)',
     currentDay: currentDay(), sprint: { start: S.startDate, days: PLAN.length },
-    assessment: S.assessment, focusAreas: S.focus, planNote: S.planNote, recentSessions: last, scriptsCount: S.scripts.length,
+    assessment: S.assessment, focusAreas: S.focus, habits: S.habits, fixedHabits: S.fixedHabits, missionLog: S.missionLog, planNote: S.planNote, recentSessions: last, scriptsCount: S.scripts.length,
     instructionsForClaude: 'Read CLAUDE.md first. Apply userRequest by editing content.js (curriculum data) and/or app.js. Keep it dependency-free and light for low-end Android phones. Bump CACHE version in sw.js. Report what changed.' };
+}
+
+function viewMission(n, key, back) {
+  const cv = CONVO[n - 1], log = S.missionLog?.[key] || '';
+  M().innerHTML = `${back}<h1>🚀 Real-world mission</h1><div class="card"><p style="font-size:18px">${esc(cv.mission)}</p><p class="mut small">Small real reps beat perfect practice. 2 minutes is enough.</p></div>
+    <label>What happened? (what you said, how they reacted, what you'd change)</label><textarea class="ml">${esc(log)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn md">Mission done ✓</button>${G.ok() ? '<button class="btn sec rf">💬 Coach reflection</button>' : ''}</div><div class="out"></div>`;
+  $('.md').onclick = () => { (S.missionLog ||= {})[key] = $('.ml').value.trim(); complete(key); setTimeout(() => go('today'), 600); };
+  const rf = $('.rf'); if (rf) rf.onclick = async () => {
+    $('.out').innerHTML = '<div class="card mut">Thinking…</div>';
+    try { const t = await G.gen([{ text: `Mission: ${cv.mission}\nWhat he reports: ${$('.ml').value}\nGive: one thing he did well, one thing to try next time (with an exact line he could say), in under 70 words. Plain text.` }], { system: COACH_PERSONA, temp: 0.6 });
+      $('.out').innerHTML = `<div class="card"><p class="small">${esc(t)}</p></div>`; } catch (e) { $('.out').innerHTML = `<div class="card small" style="color:var(--acc2)">${esc(e.message)}</div>`; } };
 }
 
 /* ───────────────────────── router ───────────────────────── */
@@ -832,7 +960,7 @@ function route() {
   window.scrollTo(0, 0);
   const R = { today: viewToday, plan: viewPlan, day: () => viewDay(+a), task: () => viewTask(+a, b), learn: viewLearn, lesson: () => viewLesson(decodeURIComponent(a), '<p><a href="#/learn" class="mut">‹ Learn</a></p>'),
     drills: viewDrills, drill: () => runDrill(a, { back: '<p><a href="#/drills" class="mut">‹ Drills</a></p>' }), studio: viewStudio, scripts: viewScripts, script: () => viewScriptLab(a), prompter: () => viewPrompter(a),
-    coach: viewCoach, progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
+    coach: () => viewCoach(a), progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
   try { (R[r] || viewToday)(); } catch (e) { console.error(e); M().innerHTML = `<div class="card">Something broke: ${esc(e.message)}</div>`; }
 }
 window.addEventListener('hashchange', route);
