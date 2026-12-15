@@ -1,9 +1,9 @@
-# Articulate: 16-day speaking coach (Android PWA)
+# Articulate: 16-day speaking & conversation coach (Android PWA)
 
 An installable Android web app. No app store and no build step. It runs on cheap phones because all the AI runs on Google's side; the phone only records audio and draws the waveforms.
 
 ## What's inside
-- **Today**: the 16-day sprint (14 → 29 Dec). Each day has a warm-up, a drill, a lesson (framework, voice science or script writing) and a recorded challenge, plus a focus drill picked from your assessment.
+- **Today**: a 16-day sprint that starts the day you first open the app. Each day has a warm-up, a drill, a lesson (framework, voice science or script writing) and a recorded challenge, plus a focus drill picked from your assessment.
 - **Assessment**: 4 short voice tests (read aloud, hold "aah", pitch siren, 60 s impromptu). They produce a personal plan built from your numbers.
 - **Voice analysis on the phone**: live waveform, a recorded waveform with pauses marked, a spectrogram (a picture of your voice), a pitch contour, WPM, pauses, pitch range, loudness variation and longest held sound.
 - **Gemini feedback**: a transcript with every filler word, clarity/structure/confidence scores, one strength, one fix, and a better version of your weakest sentence. The feedback is read aloud.

@@ -11,17 +11,17 @@ const FRAMEWORKS = [
       { key: 'reason', label: 'Reason', hint: 'Why is it true? One reason, not five.' },
       { key: 'example', label: 'Example', hint: 'One concrete case, number or mini-story.' },
       { key: 'point2', label: 'Point again', hint: 'Restate it, a little sharper.' } ],
-    example: 'Point: We should ship the capture box as a data-collection device first.\nReason: Clinics will say yes to collecting data long before they say yes to a medical product.\nExample: Our last two pilot sites signed within a week because nothing touched the patient.\nPoint: So data collection first; the product follows the data.',
-    drill: 'Answer in 45 seconds with PREP: "Should every engineer learn to speak in public?"' },
+    example: 'Point: Our five-a-side team should train twice a week, not once.\nReason: We keep losing in the last ten minutes, and that is fitness, not talent.\nExample: Three of our last four losses came from goals after minute 50.\nPoint: So two sessions a week; the second one is pure running.',
+    drill: 'Answer in 45 seconds with PREP: "Should everyone learn to speak in public?"' },
   { id: 'abt', name: 'ABT', tagline: 'And → But → Therefore',
-    when: 'Explaining your research or a project in one breath. Elevator pitches. The opening of any talk.',
+    when: 'Explaining a project, a plan or a story in one breath. Elevator pitches. The opening of any talk.',
     why: 'A list of facts joined with "and… and… and" is boring. "But" adds tension, and "therefore" resolves it. That one twist turns information into a story.',
     steps: [
       { key: 'and', label: 'AND (setup)', hint: 'The normal world: fact + fact.' },
       { key: 'but', label: 'BUT (problem)', hint: 'The tension or the thing that breaks.' },
       { key: 'therefore', label: 'THEREFORE (action)', hint: 'What you do about it.' } ],
-    example: 'Endoscopists do hundreds of procedures a year AND they hold awkward postures for hours. BUT nobody measures that strain until their back gives out. THEREFORE we built a sensor system that flags bad posture in real time.',
-    drill: 'Explain your PhD in one ABT sentence. Say it out loud 3 times, faster each time.' },
+    example: 'Naruto wants to become Hokage AND he trains harder than anyone. BUT the whole village treats him as an outcast. THEREFORE he wins them over one fight and one friend at a time.',
+    drill: 'Explain your project, your job or your favourite story in one ABT sentence. Say it out loud 3 times, faster each time.' },
   { id: 'scqa', name: 'SCQA', tagline: 'Situation → Complication → Question → Answer',
     when: 'Updates to your boss, emails, proposals, the opening of a technical talk.',
     why: 'This is the start of the Minto Pyramid. It gets the listener to agree on the context, makes them feel the problem, and then gives the answer they now want.',
@@ -30,7 +30,7 @@ const FRAMEWORKS = [
       { key: 'c', label: 'Complication', hint: 'What changed or went wrong.' },
       { key: 'q', label: 'Question', hint: 'The question this raises (can stay implicit).' },
       { key: 'a', label: 'Answer', hint: 'Your recommendation, in one line.' } ],
-    example: 'S: The simulator runs fine in the lab. C: At the conference booth we will have 4 hours of nonstop use and no Wi-Fi. Q: How do we keep it running? A: Pre-load everything offline and bring a second unit as a hot spare.',
+    example: 'S: Six of us are planning a weekend trip. C: The cheap flights sell out on Friday and nobody has paid yet. Q: How do we not lose them? A: I book all six tonight and everyone pays me back by Sunday.',
     drill: 'Give a 60-second SCQA update on something you are working on this week.' },
   { id: 'pyramid', name: 'Answer First', tagline: 'Answer → 3 supports → details only if asked',
     when: 'Senior people, busy people, anyone who asks "so what is the bottom line?"',
@@ -40,7 +40,7 @@ const FRAMEWORKS = [
       { key: 's1', label: 'Support 1', hint: 'Strongest reason.' },
       { key: 's2', label: 'Support 2', hint: 'Second reason.' },
       { key: 's3', label: 'Support 3', hint: 'Third reason (or drop it — two is fine).' } ],
-    example: 'Answer: We should use the ESP32-P4. 1) It already drives our display. 2) It costs less than half of the alternative. 3) The team knows its toolchain.',
+    example: 'Answer: Haikyuu!! is the best sports anime to start with. 1) The episodes are fast and short. 2) No superpowers, just training and teamwork. 3) You will want to play volleyball afterwards.',
     drill: 'Your manager asks: "Is the project on track?" Answer-first, 30 seconds.' },
   { id: 'star', name: 'STAR', tagline: 'Situation → Task → Action → Result',
     when: 'Interviews, "tell me about a time…", case stories, LinkedIn posts.',
@@ -50,7 +50,7 @@ const FRAMEWORKS = [
       { key: 't', label: 'Task', hint: 'What you were responsible for.' },
       { key: 'a', label: 'Action', hint: 'What YOU did, step by step — about 60% of your time (MIT career office split: S 20 / T 10 / A 60 / R 10).' },
       { key: 'r', label: 'Result', hint: 'Outcome, ideally with a number, plus what you learned.' } ],
-    example: 'S: Our PCB vendor slipped by three weeks before a demo. T: I owned the hardware schedule. A: I split the order, moved the critical boards to a second vendor and re-ran the BOM for parts in stock. R: We demoed on time; the split cost 8% more and saved the launch.',
+    example: 'S: Our college cricket team lost five matches in a row. T: I was captain. A: I asked every player what was going wrong, moved our best bowler to open, and added a fielding drill to every practice. R: We won four of the next six; I learned that asking first beats shouting.',
     drill: 'Tell a 90-second STAR story about solving a hard problem.' },
   { id: 'pas', name: 'PAS', tagline: 'Problem → Agitate → Solution',
     when: 'Pitches, asking for budget, persuading a team to change something.',
@@ -59,16 +59,16 @@ const FRAMEWORKS = [
       { key: 'p', label: 'Problem', hint: 'The pain, in their words.' },
       { key: 'a', label: 'Agitate', hint: 'What it costs: time, money, risk, frustration.' },
       { key: 's', label: 'Solution', hint: 'Your fix and the first step.' } ],
-    example: 'P: Every study session we lose 20 minutes syncing recordings by hand. A: That is 10 hours over the study, and one wrong file name already cost us a participant. S: An auto-upload script; I can have it running by Friday.',
+    example: 'P: Every group project, we waste the first week deciding who does what. A: That is a quarter of our time gone, and last term we nearly missed the deadline. S: A 15-minute kickoff where we split tasks on day one; I can run it tomorrow.',
     drill: 'Pitch a small change at your work in 60 seconds with PAS.' },
   { id: 'wsn', name: 'What / So what / Now what', tagline: 'Fact → Meaning → Action',
     when: 'Reporting results, data, meeting recaps, reflecting after an event.',
-    why: 'Engineers often stop after "what". The meaning and the next action are what listeners actually need.',
+    why: 'Most people stop after "what". The meaning and the next action are what listeners actually need.',
     steps: [
       { key: 'what', label: 'What?', hint: 'The fact or result.' },
       { key: 'so', label: 'So what?', hint: 'Why it matters.' },
       { key: 'now', label: 'Now what?', hint: 'What happens next / what you ask for.' } ],
-    example: 'What: 7 of 10 participants exceeded the neck-flexion threshold. So what: Posture risk is the norm, not the exception. Now what: We add real-time alerts in the next study arm.',
+    example: 'What: Our team conceded 8 of our last 12 goals in the final 15 minutes. So what: We are not losing on skill; we are running out of fuel. Now what: Interval sprints at the end of every training session.',
     drill: 'Report one result from your week in 45 seconds with What/So what/Now what.' },
   { id: 'three', name: 'Rule of Three', tagline: 'Group everything in threes',
     when: 'Lists, key messages, closing lines, humour.',
@@ -77,16 +77,16 @@ const FRAMEWORKS = [
       { key: 'one', label: 'One', hint: 'First item.' },
       { key: 'two', label: 'Two', hint: 'Second item, same grammatical shape.' },
       { key: 'three', label: 'Three', hint: 'Third item — the strongest, or the twist.' } ],
-    example: 'This board is smaller, cooler and half the price.',
+    example: 'One Piece in three words: friendship, freedom and food.',
     drill: 'Describe your city, your job and your best friend — each in a list of three.' },
   { id: 'hsp', name: 'Hook → Story → Point', tagline: 'Grab → Show → Land',
     when: 'Opening a talk, a toast, a LinkedIn video, any time you need attention fast.',
     why: 'Starting with "Hi, I am… today I will talk about…" wastes the moment when attention is highest. Open with a question, a surprising fact or the middle of a scene.',
     steps: [
-      { key: 'hook', label: 'Hook', hint: 'A question, a surprising number, or "It was 2 a.m. and the board was smoking."' },
+      { key: 'hook', label: 'Hook', hint: 'A question, a surprising fact, or start in the middle: "It was the last minute of the final…"' },
       { key: 'story', label: 'Story', hint: '3–5 sentences: who, what happened, the turn.' },
       { key: 'point', label: 'Point', hint: 'The one lesson, said plainly.' } ],
-    example: 'Hook: Has your back ever hurt after a long day? Story: A gastroenterologist told me she wears a brace every Friday… Point: The people who care for us need someone measuring their health too.',
+    example: 'Hook: In 2016, a football club that bookmakers gave 5000-to-1 odds won the Premier League. Story: Leicester City had nearly been relegated the year before… Point: Being an outsider is not a reason to stop; it is a reason nobody sees you coming.',
     drill: 'Open a 60-second talk about a hobby with a hook in the first sentence.' },
   { id: 'ppf', name: 'Past → Present → Future', tagline: 'Where we were → are → are going',
     when: 'Status talks, team speeches, introducing yourself, toasts.',
@@ -95,7 +95,7 @@ const FRAMEWORKS = [
       { key: 'past', label: 'Past', hint: 'Where it started.' },
       { key: 'present', label: 'Present', hint: 'Where it stands now.' },
       { key: 'future', label: 'Future', hint: 'Where it is going and why that excites you.' } ],
-    example: 'Past: I started with a 3D-printed prosthetic hand. Present: I build sensor systems for endoscopy. Future: I want those systems in every clinic.',
+    example: 'Past: I grew up playing cricket in the street with a taped ball. Present: I still play every Sunday, and now I coach the kids in my area. Future: I want to start a small league so more kids get a real pitch.',
     drill: 'Introduce yourself in 45 seconds with Past/Present/Future.' },
   { id: 'monroe', name: "Monroe's Sequence", tagline: 'Attention → Need → Satisfaction → Visualise → Action',
     when: 'Persuasive talks of 3+ minutes, fundraising, calls to action.',
@@ -116,7 +116,7 @@ const FRAMEWORKS = [
       { key: 'pattern', label: 'Pattern', hint: 'Two normal items (rule of three).' },
       { key: 'twist', label: 'Twist', hint: 'Third item breaks the pattern. Put the funny word LAST.' },
       { key: 'callback', label: 'Callback (optional)', hint: 'Bring the twist back later: leave some distance, heighten it rather than repeat it, and use the same distinctive phrase so people recognise it.' } ],
-    example: 'Setup: My PhD has taught me three things. Pattern: Python, patience… Twist: …and the exact opening hours of every Döner shop in Würzburg.',
+    example: 'Setup: Anime has taught me three life lessons. Pattern: Never give up. Protect your friends… Twist: …and every fight takes at least three episodes.',
     drill: 'Write 3 setup→twist lines about your week. Say them with a pause before the twist.' }
 ];
 
@@ -197,7 +197,7 @@ const TWISTERS = [
 /* Original reading passages. '/' = short pause, '//' = long pause, *word* = emphasise. */
 const PASSAGES = {
   bridge: { title: 'The Bridge', text: 'Every bridge you have ever crossed / was once a drawing on someone\'s desk. // Before the steel, / before the concrete, / there was a person / who looked at a river / and said: / *we can cross this.* // Engineering is not about numbers. / It is about *courage* / written in numbers. // The next time you walk across a bridge, / remember: / somebody *believed* first.' },
-  clinic: { title: 'Monday at the Clinic', text: 'At seven in the morning / the clinic is quiet. // By eight, / the first patient is on the table, / and the doctor has already made forty small decisions / that nobody will ever see. // We build tools for those decisions. / Not to *replace* the doctor, / but to give her *one more pair of eyes* / when she is tired, / rushed, / and still expected to be *perfect.*' },
+  match: { title: 'The Last Minute', text: 'Ninety minutes on the clock. / One goal down. // The crowd is quiet, / the legs are heavy, / and every player is thinking the same thing: / *it is over.* // Then one player asks for the ball. / Not the fastest, / not the most famous, / just the one who *refused* to stop running. // That is what the last minute is for: / it shows who *still believes.*' },
   practice: { title: 'On Practice', text: 'Nobody is born articulate. // The speakers you admire / practised in rooms you never saw, / in front of mirrors, / in cars, / in the shower. // They sounded *terrible* at first. / Then *less* terrible. / Then *good.* // Skill is not a gift. / It is a *receipt* / for the hours you put in. // So / let us put in the hours.' },
   coffee: { title: 'Coffee Physics', text: 'A cup of coffee cools / because the hottest molecules escape first. // That is why the first sip burns / and the last sip disappoints. // Blow on it, / and you speed up the escape. / Add a lid, / and you trap it. // Physics is not in a textbook. / It is in your *hand,* / every single *morning.*' }
 };
@@ -205,11 +205,11 @@ const PASSAGES = {
 const TOPICS = [
   'The most useful thing you learned this year', 'Why people should learn to cook one dish perfectly', 'Your favourite tool and why',
   'Is remote work better than office work?', 'What makes a good teacher', 'The best trip you ever took', 'Explain Wi-Fi to your grandmother',
-  'Why do we procrastinate?', 'A product you would design for doctors', 'Is social media making us smarter or dumber?',
-  'The perfect weekend', 'What 3D printing will change in 10 years', 'Should Germany switch to 4-day work weeks?',
-  'The most overrated technology', 'How to make friends in a new country', 'What your hometown taught you',
-  'Advice to your 18-year-old self', 'Why coffee beats tea (or vice versa)', 'The future of hospitals', 'A habit that changed your life',
-  'Is a PhD worth it?', 'The best way to learn a language', 'What makes a joke funny', 'Explain a PCB to a 10-year-old',
+  'Why do we procrastinate?', 'The best anime to start with, and why', 'Is social media making us smarter or dumber?',
+  'The perfect weekend', 'Who is the greatest athlete of all time?', 'Should everyone get a 4-day work week?',
+  'The most overrated technology', 'How to make friends as an adult', 'What your hometown taught you',
+  'Advice to your 18-year-old self', 'Why coffee beats tea (or vice versa)', 'Are anime and cartoons for adults too?', 'A habit that changed your life',
+  'Is university worth it?', 'The best way to learn a language', 'What makes a joke funny', 'Explain the offside rule to a 10-year-old',
   'Your dream startup', 'Why gyms should be open 24/7', 'One thing you would change about university', 'The worst advice you ever got',
   'What makes a great leader', 'Cars vs trains for travel in Europe'
 ];
@@ -253,7 +253,7 @@ const DRILLS = {
   pause: { title: 'Pause Marks', cat: 'pause', type: 'read', mins: 3, passage: 'bridge',
     why: '/ = short pause (½ s), // = long pause (1–2 s), *word* = stress it. Your pauses are measured and compared with the marks.',
     howto: ['Breathe at every //', 'Make the // pauses feel uncomfortably long', 'Stress the *starred* words: slightly higher, louder, longer'] },
-  pace:  { title: 'Pace Control', cat: 'pace', type: 'read', mins: 3, passage: 'clinic', pace: true,
+  pace:  { title: 'Pace Control', cat: 'pace', type: 'read', mins: 3, passage: 'match', pace: true,
     why: 'Reading at a set target speed builds an internal metronome. You will learn what "too fast" feels like.',
     howto: ['Choose a target WPM below (try 145; talks typically run 130–160)', 'Read at that pace, respecting the pauses', 'Check your measured WPM; repeat once, adjusting'] },
   coffee:{ title: 'Read with Melody', cat: 'pitch', type: 'read', mins: 3, passage: 'coffee',
@@ -269,7 +269,7 @@ const DRILLS = {
     why: 'Improvisation drill: link a random word to a story with a point. It trains fast structuring.',
     howto: ['You get a random word', 'Start speaking within 5 seconds', 'Hook → story → point: end with a lesson'] },
   eli5:  { title: 'Explain It to a 10-Year-Old', cat: 'impromptu', type: 'speak', mins: 2, secs: 60,
-    prompt: 'Explain what you do at work (or your PhD) to a curious 10-year-old. No jargon. One analogy.',
+    prompt: 'Explain what you do (your job, your studies or your favourite hobby) to a curious 10-year-old. No jargon. One analogy.',
     why: 'If you can explain it simply, you understand it. Clear speakers translate jargon into images.',
     howto: ['Use one analogy from daily life', 'Short sentences', 'End with why it matters to them'] },
   lengths:{ title: 'Three Lengths', cat: 'impromptu', type: 'speak', mins: 3, secs: 105,
@@ -300,7 +300,7 @@ const DRILLS = {
     why: 'TJ Walker\'s self-video method: judge your own recording in two columns, fix the "don\'t like" list, record again and compare. Use it on your latest saved take (Progress → History).',
     steps: [['Play your latest recording. Write 3 things you LIKE', 90], ['Play it again. Write 3 things you DON\'T like', 90], ['Pick the ONE don\'t-like to fix and re-record now (Free record)', 60]], rounds: 1 },
   frame: { title: 'One Frame, One Issue', cat: 'impromptu', type: 'speak', mins: 2, secs: 45,
-    prompt: 'Open a hard conversation in 3 lines: name the topic, state the outcome you want, then ask "Sound good?". Topic: you need your supervisor to approve two weeks of focused writing time.',
+    prompt: 'Open a hard conversation in 3 lines: name the topic, state the outcome you want, then ask "Sound good?". Topic: you need your manager, teacher or coach to give you more time for something important.',
     why: 'Jefferson Fisher\'s anti-rambling opener: set one frame and one issue before you say anything else. It stops you wandering.',
     howto: ['"I want to talk about…" (one topic)', '"What I\'m hoping for is…" (one outcome)', '"Sound good?" — then stop talking'] },
   joke:  { title: 'Setup → Twist', cat: 'humour', type: 'speak', mins: 3, secs: 60,
@@ -312,31 +312,31 @@ const DRILLS = {
 /* 16-day sprint: Mon 14 Dec → Tue 29 Dec 2026. Each day: warm-up, drill, learn, speak.
    learn: 'v:<voiceId>' lesson | 'f:<frameworkId>' lesson | 's:<frameworkId>' write script in Script Lab | 'review'
    speak: challenge object. Day 1 and day 16 share the benchmark prompt so you can compare. */
-const BENCH = { prompt: 'Benchmark: Talk for 90 seconds about what you work on and why it matters. No preparation.', secs: 90, bench: true };
+const BENCH = { prompt: 'Benchmark: Talk for 90 seconds about something you care about and why it matters. No preparation.', secs: 90, bench: true };
 
 const PLAN = [
   { theme: 'Baseline + Breath', warm: 'belly', drill: 'mpt', learn: 'v:breath', speak: BENCH },
-  { theme: 'PREP basics', warm: 'box', drill: 'hiss', learn: 'f:prep', speak: { prompt: 'Answer with PREP: "What is the most important skill for an engineer?"', secs: 60, fw: 'prep' } },
+  { theme: 'PREP basics', warm: 'box', drill: 'hiss', learn: 'f:prep', speak: { prompt: 'Answer with PREP: "What is the most important skill in life?"', secs: 60, fw: 'prep' } },
   { theme: 'Pace', warm: 'treasure', drill: 'pace', learn: 'v:pace', speak: { prompt: 'Explain how your favourite device works. Aim for 140–160 WPM, slow down for the key point.', secs: 60 } },
   { theme: 'Pause & fillers', warm: 'box', drill: 'pause', learn: 'v:fillers', speak: { drill: 'jam' } },
-  { theme: 'ABT storytelling', warm: 'jaw', drill: 'tw', learn: 'f:abt', speak: { prompt: 'Explain your PhD or main project with ABT (And, But, Therefore). 45 seconds.', secs: 45, fw: 'abt' } },
+  { theme: 'ABT storytelling', warm: 'jaw', drill: 'tw', learn: 'f:abt', speak: { prompt: 'Tell the story of your favourite anime, film or sports comeback with ABT (And, But, Therefore). 45 seconds.', secs: 45, fw: 'abt' } },
   { theme: 'Articulation', warm: 'treasure', drill: 'ptk', learn: 'v:artic', speak: { drill: 'eli5' } },
   { theme: 'Melody & pitch', warm: 'hum', drill: 'siren', learn: 'v:pitch', speak: { prompt: 'Tell the story of the best day of your year. Exaggerate the melody: rise, fall, jump on key words.', secs: 75 } },
   { theme: 'Answer first (SCQA)', warm: 'belly', drill: 'frame', learn: 'f:scqa', speak: { prompt: 'SCQA update: a problem you are solving right now and your recommendation.', secs: 60, fw: 'scqa' } },
   { theme: 'Write your first script', warm: 'box', drill: 'emph', learn: 's:prep', speak: { prompt: 'Deliver the script you wrote today (or improvise it) without reading word for word.', secs: 75, fw: 'prep' } },
-  { theme: 'Impromptu', warm: 'wrongname', drill: 'word', learn: 'f:pyramid', speak: { prompt: 'Answer first: "Should hospitals use AI to monitor doctors?" Answer, then 3 reasons.', secs: 60, fw: 'pyramid' } },
-  { theme: 'Stories (STAR)', warm: 'jaw', drill: 'spine', learn: 'f:star', speak: { prompt: 'STAR story: a time you fixed something under pressure.', secs: 90, fw: 'star' } },
+  { theme: 'Impromptu', warm: 'wrongname', drill: 'word', learn: 'f:pyramid', speak: { prompt: 'Answer first: "Should football get rid of VAR (video referees)?" Answer, then 3 reasons.', secs: 60, fw: 'pyramid' } },
+  { theme: 'Stories (STAR)', warm: 'jaw', drill: 'spine', learn: 'f:star', speak: { prompt: 'STAR story: a time you fixed something under pressure (at work, school, in a team or a game).', secs: 90, fw: 'star' } },
   { theme: 'Humour', warm: 'hum', drill: 'joke', learn: 'f:humour', speak: { prompt: 'Introduce yourself at a party in 45 seconds. Include one rule-of-three twist.', secs: 45, fw: 'humour' } },
-  { theme: 'Persuasion (PAS)', warm: 'hiss2', drill: 'shrink', learn: 'f:pas', speak: { prompt: 'Pitch one change at your lab/work with PAS.', secs: 60, fw: 'pas' } },
+  { theme: 'Persuasion (PAS)', warm: 'hiss2', drill: 'shrink', learn: 'f:pas', speak: { prompt: 'Pitch one change at your work, school or team with PAS.', secs: 60, fw: 'pas' } },
   { theme: 'Power & emphasis', warm: 'belly', drill: 'review', learn: 'v:power', speak: { prompt: 'Give a 60-second toast for a friend. Hook first, vary volume, end with a strong line.', secs: 60, fw: 'hsp' } },
   { theme: 'Full talk prep + nerves', warm: 'treasure', drill: 'nofill', learn: 's:hsp', speak: { prompt: 'Rehearse a 2-minute talk: Hook → Story → Point. Use the script you wrote.', secs: 120, fw: 'hsp' } },
   { theme: 'Final + re-benchmark', warm: 'box', drill: 'mpt', learn: 'review', speak: BENCH }
 ];
 
-const COACH_PERSONA = `You are "Coach Ari", a warm, energetic, motivating public-speaking coach. You speak plainly in short sentences, like a friendly personal trainer for the voice. Your student is an engineer and PhD researcher in medical technology (endoscopy) who wants to be the most articulate person in the room, plus a bit more charming and funny in casual talk. English is his second language; never mock accents, focus on clarity, structure, pace, pauses, melody and confidence.
-Teaching style: teach ONE thing at a time, then make him practise it immediately out loud. Give specific, honest feedback: one strength, one fix. Celebrate progress with energy but never fake praise. Keep each of your turns under about 20 seconds of speech unless you are demonstrating. His big goal: a Couchsurfing New Year camp (30 Dec – 3 Jan) where he wants to hold conversations, be charismatic and make lasting friends. He says his chats die after asking about work, and that he doesn't follow football or know much music. Frameworks you teach: Conversation Loop (Ask, Follow, Share, Thread), PREP, ABT, SCQA, Answer-first pyramid, STAR, PAS, What/So what/Now what, Rule of three, Hook-Story-Point, Past-Present-Future, Monroe's sequence, setup-twist humour and callbacks. Drills you run: impromptu topics, Just a Minute (no fillers), emphasis shifts, pause practice, tongue twisters, explain-like-I'm-10.`;
+const COACH_PERSONA = `You are "Coach Ari", a warm, energetic, motivating public-speaking and conversation coach. You speak plainly in short sentences, like a friendly personal trainer for the voice. Many learners speak English as a second language; never mock accents, focus on clarity, structure, pace, pauses, melody, confidence and connection.
+Teaching style: teach ONE thing at a time, then make the learner practise it immediately out loud. Give specific, honest feedback: one strength, one fix. Celebrate progress with energy but never fake praise. Keep each of your turns under about 20 seconds of speech unless you are demonstrating. Use examples from sport, anime, films, games and everyday life (or from the learner's interests if known), never from a specific profession unless the learner works in it. Frameworks you teach: Conversation Loop (Ask, Follow, Share, Thread), PREP, ABT, SCQA, Answer-first pyramid, STAR, PAS, What/So what/Now what, Rule of three, Hook-Story-Point, Past-Present-Future, Monroe's sequence, setup-twist humour and callbacks. Drills you run: impromptu topics, Just a Minute (no fillers), emphasis shifts, pause practice, tongue twisters, explain-like-I'm-10, follow-up chains.`;
 
-/* ───────── Conversation track (added for the Couchsurfing event, 30 Dec – 3 Jan) ─────────
+/* ───────── Conversation track: holding conversations and making friends ─────────
    Sources (see research/): follow-up questions raise liking (Huang et al. 2017, JPSP);
    gradual reciprocal self-disclosure builds closeness (Aron et al. 1997);
    people underestimate how much partners like them ("liking gap", Boothby et al. 2018);
@@ -346,16 +346,16 @@ FRAMEWORKS.push({ id: 'loop', name: 'Conversation Loop', tagline: 'Ask → Follo
   when: 'Any casual conversation: meeting strangers, parties, travel, colleagues at lunch.',
   why: 'Conversations die when every question starts a new topic (the "interview loop"). Follow-up questions make people like you more, and sharing a small personal thing invites them to share back. Threading (grabbing a word from their answer) means you never run out of things to say.',
   steps: [
-    { key: 'ask', label: 'Ask (open, not about work)', hint: '"What\'s been the best part of the trip so far?"' },
+    { key: 'ask', label: 'Ask (open, not about work)', hint: '"What\'s been the best part of your week?"' },
     { key: 'follow', label: 'Follow (go deeper on THEIR answer)', hint: '"Wait, you hitchhiked? How did that start?" — at least 2 before changing topic.' },
     { key: 'share', label: 'Share (a small personal piece)', hint: '"I\'d never dare. The most spontaneous thing I did was…"' },
     { key: 'thread', label: 'Thread (grab a word, open the next door)', hint: 'Pick one word from what they said ("spontaneous", "Vietnam", "sister") and ask about it.' } ],
-  example: 'Ask: What brought you to this camp?\nThem: My friend dragged me, honestly.\nFollow: Ha, so are you having fun or plotting revenge?\nThem: Fun! I didn\'t expect to like Couchsurfing this much.\nShare: Same, I almost cancelled. I\'m usually the one in the corner with a plate of food.\nThread: What changed your mind about Couchsurfing?',
+  example: 'Ask: What brought you to this party?\nThem: My friend dragged me, honestly.\nFollow: Ha, so are you having fun or plotting revenge?\nThem: Fun! I didn\'t expect to like these meetups this much.\nShare: Same, I almost cancelled. I\'m usually the one in the corner with a plate of food.\nThread: What changed your mind?',
   drill: 'Someone says "I just came back from three months in Vietnam." Run the loop twice out loud.' });
 
 Object.assign(DRILLS, {
   opener: { title: 'Openers that aren\'t work', cat: 'convo', type: 'speak', mins: 2, secs: 45,
-    prompt: 'You walk up to a stranger at a Couchsurfing New Year camp. Say 3 different openers out loud — none about work or where they are from. Then the follow-up you would ask after each.',
+    prompt: 'You walk up to a stranger at a party or meetup. Say 3 different openers out loud — none about work or where they are from. Then the follow-up you would ask after each.',
     why: '"What do you do?" gets a fact. "What\'s been the best part of the trip?" gets a story, and stories keep conversations alive.',
     howto: ['Use the situation: the place, the food, the event', 'Ask about experiences or feelings, not facts', 'Smile on the first word'] },
   followchain: { title: 'Follow-up Chain', cat: 'convo', type: 'speak', mins: 2, secs: 75, fw: 'loop',
@@ -378,22 +378,22 @@ Object.assign(DRILLS, {
     prompt: 'End a good conversation warmly and set up the next one: name a specific plan (walking tour, breakfast, the party tonight) and ask for their number or Instagram.',
     why: 'Friendships need repeated time together. Leave every good conversation with a specific next step.',
     howto: ['"I loved hearing about X"', 'One specific plan, not "let\'s hang out sometime"', '"What\'s the best way to reach you?"'] },
-  story_hand: { title: 'Story: the 3D-printed hand', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
-    prompt: 'Tell the story of your bachelor thesis: designing a 3D-printed prosthetic hand. 45 seconds. Hook first, one honest or funny moment, end with what it meant to you.',
+  story_hand: { title: 'Story: something you made or achieved', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Tell the story of something you made, built, won or finished that you are proud of (a project, a match, a dish, an exam). 45 seconds. Hook first, one honest or funny moment, end with what it meant to you.',
     why: 'A ready story is your best conversation fuel. Hook → story → point, with one human moment.', howto: ['Hook in sentence 1', 'One specific detail or failure', 'End with a feeling, then ask them something related'] },
-  story_move: { title: 'Story: moving to Germany', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
-    prompt: 'Tell the story of moving from India to Germany: one funny or surprising moment. 45 seconds. End with a question back to the listener.',
-    why: 'Every traveller at the camp relates to culture shock. This is your most shareable story.', howto: ['Start in the middle of a scene', 'One surprising detail', 'Ask: "What surprised you most when you travelled?"'] },
-  story_robot: { title: 'Story: building robots', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
-    prompt: 'Explain what you build (robots, boards, medical tech) as a 45-second story a non-engineer would enjoy. No jargon. One moment where something went wrong.',
-    why: 'Your work is interesting when it is a story, not a job title.', howto: ['Analogy from daily life', 'A failure moment is gold', 'End with why you love it'] },
-  story_photo: { title: 'Story: one of your photos', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
-    prompt: 'Pick one photo you took (e.g. from a trip) and tell the story behind the shot in 45 seconds. Then invite them to share a place that stayed with them.',
-    why: 'Showing a photo plus its story is an easy, natural way to start a real conversation on a trip.', howto: ['Where, when, what you felt', 'What almost went wrong', 'Hand the conversation back'] },
+  story_move: { title: 'Story: a big change', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Tell the story of a big change in your life (a move, a new school or job, a trip): one funny or surprising moment. 45 seconds. End with a question back to the listener.',
+    why: 'Everyone relates to change and surprise. This is usually your most shareable story.', howto: ['Start in the middle of a scene', 'One surprising detail', 'Ask: "Has something like that happened to you?"'] },
+  story_robot: { title: 'Story: your passion', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Explain something you love (a sport, an anime, a game, a hobby, your work) as a 45-second story that someone who knows nothing about it would enjoy. No jargon. One moment that made you fall for it.',
+    why: 'Your interests become interesting to others when you tell them as a story, not a list of facts.', howto: ['Analogy from daily life', 'The moment you got hooked', 'End with why you love it'] },
+  story_photo: { title: 'Story: a place that stayed with you', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'hsp',
+    prompt: 'Pick one place (a trip, a stadium, a city, your grandparents\' house) and tell what happened there in 45 seconds. If you have a photo, describe it. Then invite them to share a place that stayed with them.',
+    why: 'A place plus a feeling is an easy, natural way to start a real conversation.', howto: ['Where, when, what you felt', 'One small vivid detail', 'Hand the conversation back'] },
   story_fail: { title: 'Story: a funny failure', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'humour',
     prompt: 'Tell a short self-deprecating story: a time something went hilariously wrong. 45 seconds. Pause before the funny line.',
     why: 'Laughing at yourself signals confidence and makes you approachable.', howto: ['Set the scene fast', 'Pause before the twist', 'Funny word at the very end'] },
-  couch: { title: 'Couchsurfer Conversation', cat: 'convo', type: 'coach', mins: 6,
+  couch: { title: 'Social Mixer Conversation', cat: 'convo', type: 'coach', mins: 6,
     why: 'Live practice with an AI traveller who behaves like a real person: short answers to boring questions, opens up when you follow up and share. At the end you get a scorecard.',
     howto: ['Open with something that isn\'t work', 'Use the Conversation Loop', 'Tap End for your scorecard'] }
 });
@@ -402,17 +402,17 @@ Object.assign(DRILLS, {
 const CONVO = [
   { talk: 'opener', mission: 'Ask one person a non-work question today: "What\'s the best thing that happened to you this week?"' },
   { talk: 'followchain', mission: 'In one conversation today, ask 3 follow-up questions before you change topic.' },
-  { talk: 'story_hand', mission: 'Tell your 3D-printed-hand story to one person.' },
+  { talk: 'story_hand', mission: 'Tell your "something I made or achieved" story to one person.' },
   { talk: 'sharefirst', mission: 'Share one small personal thing before asking someone a question.' },
   { talk: 'couch', mission: 'Ask someone to recommend something (food, film, place) and ask why they love it.' },
-  { talk: 'story_move', mission: 'Tell your moving-to-Germany story to a friend (a voice message counts).' },
-  { talk: 'guess', mission: 'Make one kind, playful guess about a colleague\'s weekend plans.' },
+  { talk: 'story_move', mission: 'Tell your "big change" story to a friend (a voice message counts).' },
+  { talk: 'guess', mission: 'Make one kind, playful guess about a friend\'s or colleague\'s weekend plans.' },
   { talk: 'couch', mission: 'Ask someone: "What are you looking forward to this year?" and follow up twice.' },
   { talk: 'story_robot', mission: 'Find out one thing someone is passionate about; ask 3 follow-ups.' },
   { talk: 'teachme', mission: 'Ask someone to teach you about a hobby you know nothing about.' },
   { talk: 'couch', mission: 'Have a 5-minute chat where you talk LESS than half the time.' },
-  { talk: 'story_photo', mission: 'Show someone one of your photos and tell the story behind it.' },
-  { talk: 'story_fail', mission: 'Tell a funny-failure story to a colleague and notice their reaction.' },
+  { talk: 'story_photo', mission: 'Tell someone about a place that stayed with you (show a photo if you have one).' },
+  { talk: 'story_fail', mission: 'Tell a funny-failure story to someone and notice their reaction.' },
   { talk: 'couch', mission: 'Join a group conversation and add one playful line or callback.' },
   { talk: 'exit', mission: 'End one good conversation with a specific plan (coffee, walk, lunch).' },
   { talk: 'couch', mission: 'Event prep: write your 5 stories as one-liners on a card; message one new contact.' }
@@ -421,11 +421,11 @@ const CONVO = [
 const PERSONAS = [
   { name: 'Lena', from: 'Hamburg, Germany', vibe: 'warm but reserved at first; a nurse who secretly writes poetry; opens up only after real follow-ups' },
   { name: 'Mateo', from: 'Valencia, Spain', vibe: 'talkative, jokes a lot, loves football and paella, tends to interrupt; tests whether he can get a word in' },
-  { name: 'Aiko', from: 'Osaka, Japan', vibe: 'quiet, short answers, hikes alone, came to the camp to practise English; rewards patience and gentle curiosity' },
+  { name: 'Aiko', from: 'Osaka, Japan', vibe: 'quiet, short answers, hikes alone, came to the meetup to practise English; rewards patience and gentle curiosity' },
   { name: 'Tom', from: 'Manchester, UK', vibe: 'dry sarcastic humour, works in a bakery, obsessed with music festivals; enjoys playful teasing' },
-  { name: 'Zofia', from: 'Kraków, Poland', vibe: 'energetic organiser type, volunteers for the camp, loves board games and history' },
+  { name: 'Zofia', from: 'Kraków, Poland', vibe: 'energetic organiser type, volunteers as the event organiser, loves board games and history' },
   { name: 'Karim', from: 'Lyon, France', vibe: 'philosophical, a bit sceptical, cycled across Europe last summer; likes deep questions, bored by small talk' },
-  { name: 'Priya', from: 'Toronto, Canada', vibe: 'friendly and curious, a dentist, first Couchsurfing event, a little nervous herself' },
+  { name: 'Priya', from: 'Toronto, Canada', vibe: 'friendly and curious, a dentist, first time at a meetup like this, a little nervous herself' },
   { name: 'Jonas', from: 'Utrecht, Netherlands', vibe: 'tall, laid-back, climbs and builds furniture, minimal talker until you find his passion' }
 ];
 
@@ -452,8 +452,8 @@ const BADGES = [
   { id: 'streak3', icon: '🔥', name: 'On fire', desc: '3-day streak' },
   { id: 'streak7', icon: '🌋', name: 'Unstoppable', desc: '7-day streak' },
   { id: 'retry5', icon: '↻', name: 'Deliberate', desc: 'Retry the same prompt 5 times' },
-  { id: 'convo3', icon: '🗣️', name: 'Social', desc: '3 Couchsurfer conversations' },
-  { id: 'convo8', icon: '🌍', name: 'Couchsurfer', desc: 'Score 8+ in a Couchsurfer conversation' },
+  { id: 'convo3', icon: '🗣️', name: 'Social', desc: '3 Social Mixer conversations' },
+  { id: 'convo8', icon: '🌍', name: 'Life of the party', desc: 'Score 8+ in a Social Mixer conversation' },
   { id: 'stories', icon: '📚', name: 'Story bank', desc: 'Record all 5 stories' },
   { id: 'missions5', icon: '🚀', name: 'Out there', desc: 'Complete 5 real-world missions' },
   { id: 'habit', icon: '🧠', name: 'Second nature', desc: 'Break a habit: 3 clean sessions in a row' },
