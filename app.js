@@ -516,9 +516,14 @@ function dayTasks(n) {
     { slot: 'drill', ic: '🏋️', title: 'Drill: ' + DRILLS[d.drill].title, sub: DRILLS[d.drill].mins + ' min' },
     { slot: 'learn', ic: '📖', title: lessonName(d.learn), sub: d.learn.startsWith('s:') ? 'Script Lab' : 'Lesson' },
     { slot: 'speak', ic: '🎤', title: sp ? 'Challenge: ' + sp.title : (d.speak.bench ? 'Benchmark recording' : 'Speaking challenge'), sub: `${mmss(sp ? sp.secs : d.speak.secs)} · recorded` } ];
-  const cv = CONVO[n - 1]; if (cv) t.push({ slot: 'talk', ic: '🗣️', title: 'Conversation: ' + DRILLS[cv.talk].title, sub: DRILLS[cv.talk].type === 'coach' ? 'Live practice + scorecard' : 'recorded · rated' }, { slot: 'mission', ic: '🚀', title: 'Real-world mission', sub: cv.mission });
+  const cv = CONVO[n - 1]; if (cv) t.push({ slot: 'talk', ic: '🗣️', title: 'Conversation: ' + DRILLS[cv.talk].title, sub: DRILLS[cv.talk].type === 'coach' ? 'Live practice + scorecard' : 'recorded · rated' });
   const f = focusDrill(n); if (f) t.push({ slot: 'focus', ic: '🎯', title: 'Your focus: ' + DRILLS[f].title, sub: 'From your assessment' });
   return t;
+}
+/* Optional real-world mission: never counts toward the day's tasks. */
+function missionCard(n) {
+  const cv = CONVO[n - 1]; if (!cv) return '';
+  return `<div class="card tap ${S.completed[`d${n}:mission`] ? 'done' : ''}" style="border-style:dashed" onclick="location.hash='#/task/${n}/mission'"><div class="ic">🚀</div><div class="grow"><div class="title">Optional: real-world mission</div><div class="mut small">${esc(cv.mission)} · +20 XP bonus</div></div><div class="chev">›</div></div>`;
 }
 function currentDay() { for (let n = 1; n <= PLAN.length; n++) if (dayTasks(n).some(t => !S.completed[`d${n}:${t.slot}`])) return n; return PLAN.length; }
 function calendarDay() { return Math.min(PLAN.length, Math.max(1, Math.floor((new Date(dayStr()) - new Date(S.startDate)) / 864e5) + 1)); }
@@ -536,6 +541,7 @@ function viewToday() {
     <h1>Day ${n}: ${esc(d.theme)}</h1>
     <div class="bar"><i style="width:${done / tasks.length * 100}%"></i></div><p class="mut small">${done}/${tasks.length} done · ~${tasks.length * 4} min · daily goal: every card (+${tasks.length * 20} XP)</p>
     ${tasks.map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('')}
+    ${missionCard(n)}
     ${S.planNote ? `<div class="card"><div class="tag">Your plan</div><p class="small">${esc(S.planNote)}</p></div>` : ''}
     <h2>Quick practice</h2>
     <div class="grid2"><button class="btn sec" onclick="location.hash='#/studio'">🎙️ Free record</button><button class="btn sec" onclick="location.hash='#/drills'">🏋️ All drills</button>
@@ -549,7 +555,7 @@ function viewPlan() {
 }
 function viewDay(n) {
   const d = PLAN[n - 1]; if (!d) return go('today');
-  M().innerHTML = `<p><a href="#/plan" class="mut">‹ Plan</a></p><h1>Day ${n}: ${esc(d.theme)}</h1>` + dayTasks(n).map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('');
+  M().innerHTML = `<p><a href="#/plan" class="mut">‹ Plan</a></p><h1>Day ${n}: ${esc(d.theme)}</h1>` + dayTasks(n).map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('') + missionCard(n);
 }
 
 function viewTask(n, slot) {
