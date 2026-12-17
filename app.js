@@ -484,25 +484,26 @@ function feedbackCard(r) {
 }
 
 /* Idea starters: 1-4-word bullets per framework step, built from the learner's life, so they build the answer themselves. */
-function ideasBox(host, { task, fw }) {
+function ideasBox(host, { task, fw, key }) {
   const F = FRAMEWORKS.find(f => fw && (fw === f.id || fw.startsWith(f.name)));
-  const key = (task || '') + '|' + (F?.id || ''); S.ideaCache ||= {};
-  const stat = F ? `<p class="small"><b>${esc(F.name)}:</b> ${F.steps.map(x => `<span class="pill">${esc(x.label)}</span>`).join(' → ')}</p>` : '';
-  host.innerHTML = `<div class="card"><div class="tag">💡 Idea starters</div>${stat}<div class="ib"></div>
-    <div class="row" style="margin-top:6px"><button class="btn sec ig">💡 Give me ideas</button>${F?.example ? '<button class="btn sec ie">👀 Framework example</button>' : ''}</div></div>`;
-  const show = r => { $('.ib', host).innerHTML = r.steps.map(x => `<p class="small" style="margin:4px 0"><b>${esc(x.step)}</b> · ${x.ideas.map(i => `<span class="pill acc">${esc(i)}</span>`).join(' ')}</p>`).join('') + (r.example_line ? `<p class="small mut">e.g. <i>"${esc(r.example_line)}"</i></p>` : ''); };
-  if (S.ideaCache[key]) show(S.ideaCache[key]);
+  const ideas = key && IDEAS[key];
+  const row = (step, list) => `<p class="small" style="margin:4px 0"><b>${esc(step)}</b> · ${list.map(i => `<span class="pill acc">${esc(i)}</span>`).join(' ')}</p>`;
+  host.innerHTML = `<div class="card"><div class="tag">💡 Idea starters · build your answer around these</div>
+    ${ideas ? ideas.steps.map(([st, l]) => row(st, l)).join('') + (ideas.line ? `<p class="small mut">e.g. <i>"${esc(ideas.line)}"</i></p>` : '')
+      : F ? F.steps.map(x => `<p class="small"><b>${esc(x.label)}</b> · ${esc(x.hint)}</p>`).join('') : ''}
+    <div class="ib"></div>
+    <div class="row" style="margin-top:6px">${F?.example ? '<button class="btn sec ie">👀 Framework example</button>' : ''}<button class="btn sec ig">✨ More ideas (AI)</button></div></div>`;
   const ie = $('.ie', host); if (ie) ie.onclick = () => { $('.ib', host).insertAdjacentHTML('beforeend', `<p class="small" style="white-space:pre-wrap;background:var(--card2);padding:8px;border-radius:10px">${esc(F.example)}</p>`); ie.remove(); };
   $('.ig', host).onclick = async () => {
-    if (!G.ok()) { $('.ib', host).innerHTML = F ? F.steps.map(x => `<p class="small"><b>${esc(x.label)}</b> · ${esc(x.hint)}</p>`).join('') : '<p class="small mut">Add a Gemini key for personal ideas.</p>'; return; }
-    $('.ig', host).disabled = true; $('.ib', host).innerHTML = '<p class="small mut">Thinking of ideas from your life…</p>';
+    if (!G.ok()) return toast('Optional: add a Gemini key for extra AI ideas');
+    $('.ig', host).disabled = true; $('.ib', host).innerHTML = '<p class="small mut">Asking Gemini…</p>';
     try {
-      const r = await G.gen([{ text: `Task: ${task}\nFramework: ${F ? `${F.name} — steps: ${F.steps.map(x => x.label).join(', ')}` : 'pick the best fitting one (PREP for answers, Hook-Story-Point for stories, Conversation Loop for conversations) and use its steps'}.
-Give IDEA STARTERS, not an answer: for each step, 2-3 ideas of 1-4 words each, taken from the learner's own life and interests where possible, so he builds the full answer himself. Plus one short example first line (max 15 words).` }],
+      const r = await G.gen([{ text: `Task: ${task}\nFramework: ${F ? `${F.name} — steps: ${F.steps.map(x => x.label).join(', ')}` : 'best fitting (PREP, Hook-Story-Point or Conversation Loop)'}.
+Give DIFFERENT idea starters from these existing ones: ${JSON.stringify(ideas?.steps || [])}. For each step 2-3 ideas of 1-4 words from the learner's own life, plus one example first line.` }],
         { schema: { type: 'OBJECT', properties: { steps: { type: 'ARRAY', items: { type: 'OBJECT', properties: { step: { type: 'STRING' }, ideas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['step', 'ideas'] } }, example_line: { type: 'STRING' } }, required: ['steps', 'example_line'] }, system: coachPersona(), temp: 0.9 });
-      S.ideaCache[key] = r; save(); show(r);
-    } catch (e) { $('.ib', host).innerHTML = `<p class="small" style="color:var(--acc2)">${esc(e.message)}</p>`; }
-    $('.ig', host).disabled = false; $('.ig', host).textContent = '💡 New ideas';
+      $('.ib', host).innerHTML = `<div class="tag" style="margin-top:6px">✨ AI ideas</div>` + r.steps.map(x => row(x.step, x.ideas)).join('') + `<p class="small mut">e.g. <i>"${esc(r.example_line)}"</i></p>`;
+    } catch (e) { $('.ib', host).innerHTML = `<p class="small" style="color:var(--acc2)">${esc(e.message)} — the written ideas above still work.</p>`; }
+    $('.ig', host).disabled = false;
   };
 }
 
@@ -574,7 +575,7 @@ function viewTask(n, slot) {
     const fw = FRAMEWORKS.find(f => f.id === d.speak.fw);
     M().innerHTML = `${back}<h1>${d.speak.bench ? 'Benchmark' : 'Speaking challenge'}</h1><div class="card"><p style="font-size:18px">${esc(d.speak.prompt)}</p>
       ${fw ? `<p class="mut small"><b>${esc(fw.name)}:</b> ${esc(fw.tagline)}</p>` : ''}<p class="mut small">Take 15 seconds to think, then record. Target ${S.settings.targetWpm} wpm.</p></div><div id="ideas"></div><div id="rec"></div>`;
-    ideasBox($('#ideas'), { task: d.speak.prompt, fw: d.speak.fw || '' });
+    ideasBox($('#ideas'), { task: d.speak.prompt, fw: d.speak.fw || '', key: d.speak.bench ? 'bench' : 'day' + n });
     recorder($('#rec'), { mode: 'speak', secs: d.speak.secs + 30, lights: [d.speak.secs * 0.75, d.speak.secs, d.speak.secs + 15], task: d.speak.prompt, fw: fw ? `${fw.name}: ${fw.tagline}` : '', title: d.speak.bench ? 'Benchmark' : `Day ${n} challenge`, taskKey: key, onDone: done });
   }
 }
@@ -629,7 +630,7 @@ function runDrill(id, { key, back = '', done } = {}) {
     opts = { ...opts, mode: 'speak', secs: D.secs + 30, task: `${D.title}: ${topic}`, lights: [D.secs * 0.75, D.secs, D.secs + 15] };
   }
   M().innerHTML = head + body + (D.type === 'speak' ? '<div id="ideas"></div>' : '') + '<div id="rec"></div>';
-  if (D.type === 'speak') ideasBox($('#ideas'), { task: opts.task, fw: D.fw || '' });
+  if (D.type === 'speak') ideasBox($('#ideas'), { task: opts.task, fw: D.fw || '', key: id });
   const tw = $('.tw'); if (tw) tw.oninput = () => { S.settings.targetWpm = +tw.value; $('.tv').textContent = tw.value; save(); };
   const rr = $('.rr'); if (rr) rr.onclick = () => runDrill(id, { key, back, done });
   recorder($('#rec'), opts);
@@ -653,7 +654,7 @@ function viewLesson(l, back = '', done) {
       <div class="row"><button class="btn sec lis">🔊 Listen</button><button class="btn sec" onclick="location.hash='#/script/${f.id}'">✍️ Script Lab</button>${done ? '<button class="btn ok">Got it ✓</button>' : ''}</div>
       <div id="ideas"></div><div id="rec" style="margin-top:10px"></div>`;
     $('.lis').onclick = () => speak(`${f.name}. ${f.tagline}. ${f.why} Example. ${f.example}`);
-    ideasBox($('#ideas'), { task: f.drill, fw: f.id });
+    ideasBox($('#ideas'), { task: f.drill, fw: f.id, key: 'f:' + f.id });
     recorder($('#rec'), { mode: 'speak', secs: 90, task: f.drill, fw: `${f.name}: ${f.tagline}`, title: `${f.name} practice`, fw_id: f.id });
   }
   const ok = $('.ok'); if (ok) ok.onclick = done;
@@ -820,14 +821,24 @@ Rate ME like an honest social-skills coach, quoting ME's actual words. overall_s
     if (score) scoreIt();
   };
   $('.stopb').onclick = () => end(true);
-  $('.hintb').onclick = async () => {
+  $('.hintb').onclick = () => {
+    const last = [...log].reverse().find(t => t.who === 'ai')?.text || '';
+    const words = (last.match(/[A-Za-zÀ-ÿ']{5,}/g) || []).filter(w => !/^(about|would|there|their|these|those|which|really|actually|because|thing|think)$/i.test(w));
+    const grab = [...new Set(words.map(w => w.toLowerCase()))].slice(-3);
+    const pats = [...FOLLOW_UP_PATTERNS].sort(() => Math.random() - .5).slice(0, 3);
+    const d = document.createElement('div'); d.className = 'msg'; d.style.cssText = 'align-self:center;background:#2a2410;font-size:13px';
+    d.innerHTML = `💡 ${pats.map(i => `<span class="pill acc">${esc(i)}</span>`).join(' ')}${grab.length ? `<br><span class="mut">Words to grab:</span> ${grab.map(w => `<b>${esc(w)}</b>`).join(' · ')}` : ''}<br><button class="btn sec aih" style="min-height:34px;padding:6px 10px;margin-top:6px">✨ AI hint</button>`;
+    chat.append(d); chat.scrollTop = 1e9; cur = null;
+    $('.aih', d).onclick = aiHint;
+  };
+  const aiHint = async () => {
     const recent = log.slice(-6).map(t => `${t.who === 'me' ? 'ME' : 'PARTNER'}: ${t.text.trim()}`).join('\n');
     $('.hintb').disabled = true;
     try {
       const r = await G.gen([{ text: `Live conversation so far:\n${recent || '(nothing yet)'}\nGive ME 3 idea starters (1-4 words each) for what to say next, using the Conversation Loop (follow up on their last words, share something from his own life, or thread to a new door), plus one example line.` }],
         { schema: { type: 'OBJECT', properties: { ideas: { type: 'ARRAY', items: { type: 'STRING' } }, line: { type: 'STRING' } }, required: ['ideas', 'line'] }, system: coachPersona(), temp: 0.8 });
       const d = document.createElement('div'); d.className = 'msg'; d.style.cssText = 'align-self:center;background:#2a2410;font-size:13px';
-      d.innerHTML = `💡 ${r.ideas.map(i => `<span class="pill acc">${esc(i)}</span>`).join(' ')}<br><i>e.g. "${esc(r.line)}"</i>`; chat.append(d); chat.scrollTop = 1e9; cur = null;
+      d.innerHTML = `✨ ${r.ideas.map(i => `<span class="pill acc">${esc(i)}</span>`).join(' ')}<br><i>e.g. "${esc(r.line)}"</i>`; chat.append(d); chat.scrollTop = 1e9; cur = null;
     } catch (e) { toast(e.message); }
     $('.hintb').disabled = false;
   };
