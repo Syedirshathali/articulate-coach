@@ -606,8 +606,8 @@ function runDrill(id, { key, back = '', done } = {}) {
     return;
   }
   if (D.type === 'coach') {
-    M().innerHTML = head + `<button class="btn wide gc">🗣️ Start Social Mixer conversation</button>`;
-    $('.gc').onclick = () => { S._coachTask = key || null; location.hash = '#/coach/couch'; };
+    M().innerHTML = head + `<button class="btn wide gc">🗣️ Start live conversation</button>`;
+    $('.gc').onclick = () => { S._coachTask = key || null; location.hash = '#/coach/' + (D.preset || 'couch'); };
     return;
   }
   let body = '', opts = { title: D.title, taskKey: key, onDone: () => fin() };
@@ -749,10 +749,11 @@ const CONVO_SCHEMA = { type: 'OBJECT', properties: {
   required: ['overall_score', 'follow_ups', 'topic_jumps', 'self_shares', 'did_well', 'went_wrong', 'framework_check', 'missed_moments', 'habit_tags', 'compared_to_last', 'practice_line', 'next_time'] };
 
 function viewCoach(preset) {
-  const modes = [['couch', '🌍 Social Mixer: practise a real conversation'], ['chat', 'Casual chat — help me be funnier'], ['teach', 'Teach me a framework'], ['drill', 'Run a speaking drill'], ['interview', 'Mock interview / Q&A'], ['custom', 'Custom']];
+  const modes = [['couch', '🌍 Social Mixer: practise a real conversation'], ['followup', '🔎 Follow-up practice: they answer, you dig deeper'], ['chat', 'Casual chat — help me be funnier'], ['teach', 'Teach me a framework'], ['drill', 'Run a speaking drill'], ['interview', 'Mock interview / Q&A'], ['custom', 'Custom']];
   const voices = [['Puck', 'Upbeat'], ['Fenrir', 'Excitable'], ['Achird', 'Friendly'], ['Zephyr', 'Bright'], ['Sadachbia', 'Lively'], ['Laomedeia', 'Upbeat'], ['Aoede', 'Breezy'], ['Kore', 'Firm'], ['Charon', 'Informative'], ['Orus', 'Firm']];
   M().innerHTML = `<h1>🎙️ Coach Ari</h1><p class="mut small">Talk out loud. Social Mixer puts you in a conversation with a stranger at your event; tap 💡 Hint if you get stuck and End for your scorecard.</p>
     <div class="card"><label>Session</label><select class="md">${modes.map(([k, v]) => `<option value="${k}" ${preset === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <div class="att"><label>Their mood</label><select class="at">${Object.entries(ATTITUDES).map(([k, v]) => `<option value="${k}" ${(S.settings.attitude || 'polite') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
     <div class="cu" hidden><label>What should the coach do?</label><textarea class="ct" placeholder="e.g. Quiz me on my favourite anime arcs and make me retell them with ABT"></textarea></div>
     <div class="grid2"><div><label>Mode</label><select class="lm"><option value="live">Live (natural voice)</option><option value="lite">Lite (cheapest)</option></select></div>
     <div><label>Voice (Live)</label><select class="vc">${voices.map(([k, v]) => `<option value="${k}" ${S.settings.voice === k ? 'selected' : ''}>${k} · ${v}</option>`).join('')}</select></div></div>
@@ -763,7 +764,11 @@ function viewCoach(preset) {
     ? 'Live: real-time conversation with a natural Gemini voice; you can interrupt it. Processing happens on Google\'s side, so it is light on the phone.'
     : 'Lite: hold to talk; Gemini replies in text and your phone\'s voice reads it. Lowest cost, works on any phone.';
   $('.lm').onchange = hint; hint();
-  $('.md').onchange = () => $('.cu').hidden = $('.md').value !== 'custom';
+  const isRP = () => ['couch', 'followup'].includes($('.md').value);
+  $('.md').onchange = () => { $('.cu').hidden = $('.md').value !== 'custom'; $('.att').hidden = !isRP(); };
+  $('.att').hidden = !isRP();
+  $('.at').onchange = () => { S.settings.attitude = $('.at').value; save(); };
+  let attitude = 'polite';
   $('.vc').onchange = () => { S.settings.voice = $('.vc').value; save(); };
   const chat = $('.chat'); let cur = null, log = [], persona = null;
   const add = (who, t) => {
@@ -773,7 +778,9 @@ function viewCoach(preset) {
   };
   const instr = () => {
     const m = $('.md').value, fws = FRAMEWORKS.map(f => f.name).join(', '), focus = S.focus?.length ? `Their assessment shows these focus areas: ${S.focus.map(f => f.label).join(', ')}.` : '';
-    if (m === 'couch') return `ROLE-PLAY. You are ${persona.name} from ${persona.from}, a guest at this event: ${prof().event}. Personality: ${persona.vibe}. You are standing near the other person with a drink.
+    if (m === 'followup') return `ROLE-PLAY for follow-up practice. You are ${persona.name} from ${persona.from} (${persona.vibe}), chatting at ${prof().event}. Mood: ${ATTITUDES[attitude].rule}
+Open with ONE short statement about something that happened in your life that has a hook (a trip, a weird job, a hobby, a surprise). Answer each question in 1-2 sentences and always include one new concrete detail he could follow up on. If he jumps to an unrelated topic, answer flatly and briefly. Never give advice or feedback; stay in character.`;
+    if (m === 'couch') return `ROLE-PLAY. You are ${persona.name} from ${persona.from}, a guest at this event: ${prof().event}. Personality: ${persona.vibe}. Mood towards this person: ${ATTITUDES[attitude].rule} You are standing near the other person with a drink.
 Behave like a REAL person, not an assistant: give short, plain answers to generic questions like "what do you do" or "where are you from"; open up with stories and warmth when they ask follow-up questions, share something personal, make a playful guess or are funny. Sometimes ask them something back, sometimes don't. Don't carry the conversation for them and never give advice or feedback. Speak casually, with short turns (1-3 sentences). Invent consistent details about your life. Start with a short natural line, like reacting to the room.`;
     const day = PLAN[currentDay() - 1];
     return focus + ` Today in their 16-day plan: "${day.theme}". ` + ({
@@ -789,11 +796,11 @@ Behave like a REAL person, not an assistant: give short, plain answers to generi
     if (turns.filter(t => t.who === 'me').length < 2 || !G.ok()) return;
     const mode = $('.md').value, wc = w => countWords(turns.filter(t => t.who === w).map(t => t.text).join(' '));
     const talkShare = Math.round(100 * wc('me') / Math.max(1, wc('me') + wc('ai')));
-    const title = mode === 'couch' ? 'Social Mixer conversation' : 'Coach: ' + mode;
+    const title = mode === 'couch' ? 'Social Mixer conversation' : mode === 'followup' ? 'Follow-up practice' : 'Coach: ' + mode;
     const prev = [...S.sessions].reverse().find(p => p.mode === 'convo' && p.title === title);
     const sc = $('.sc'); sc.innerHTML = '<div class="card mut">Scoring your conversation…</div>';
     try {
-      const r = await G.gen([{ text: `Transcript of a spoken ${mode === 'couch' ? `practice conversation at ${prof().event} (partner: ${persona.name}, ${persona.vibe})` : 'coaching session'}. "ME" is the learner; rate only ME. ME talked ${talkShare}% of the words.
+      const r = await G.gen([{ text: `Transcript of a spoken ${['couch', 'followup'].includes(mode) ? `${mode === 'followup' ? 'follow-up practice ' : ''}conversation at ${prof().event} (partner: ${persona.name}, ${persona.vibe}; partner's mood: ${attitude}, so judge ME fairly against how hard that partner was)` : 'coaching session'}. "ME" is the learner; rate only ME. ME talked ${talkShare}% of the words.
 ${turns.map(t => `${t.who === 'me' ? 'ME' : 'PARTNER'}: ${t.text.trim()}`).join('\n')}
 
 Rate ME like an honest social-skills coach, quoting ME's actual words. overall_score 0-10 for how well ME built connection (curiosity, follow-ups, sharing, warmth, humour, balance). Count follow_ups (questions that build on the partner's last answer), topic_jumps (new unrelated questions), self_shares (personal things he shared). framework_check: the 4 steps of the Conversation Loop (Ask open non-work question, Follow up, Share, Thread). missed_moments: up to 3 moments where the partner offered a hook ME ignored, with the exact better line. practice_line: ONE line pattern ME should repeat 5 times to make it automatic. compared_to_last: ${prev ? `previous session: score ${prev.m.score}, follow-ups ${prev.m.followUps}, talk ${prev.m.talkShare}%, last advice "${prev.ai?.next_time}". Say what improved and what did not.` : '"First conversation — baseline set."'} Allowed habit tags only.` }], { schema: CONVO_SCHEMA, system: coachPersona(), temp: 0.3 });
@@ -827,17 +834,17 @@ Rate ME like an honest social-skills coach, quoting ME's actual words. overall_s
   $('.startb').onclick = async () => {
     if (!G.ok()) return toast('Add your Gemini key in Settings first');
     ended = false; log = []; chat.innerHTML = ''; $('.sc').innerHTML = ''; cur = null;
-    persona = pick(PERSONAS);
-    $('.who').innerHTML = $('.md').value === 'couch' ? `<div class="card small">🧳 You meet <b>${esc(persona.name)}</b> from ${esc(persona.from)}. Open with something that isn't work.</div>` : '';
+    persona = pick(PERSONAS); attitude = $('.at').value === 'random' ? pick(['interested', 'polite', 'uninterested']) : $('.at').value;
+    $('.who').innerHTML = $('.md').value === 'followup' ? `<div class="card small">🔎 <b>${esc(persona.name)}</b> from ${esc(persona.from)} will tell you something. Grab a word from each answer and dig deeper.${$('.at').value === 'random' ? '' : ` Mood: ${esc(ATTITUDES[attitude].label)}`}</div>` : $('.md').value === 'couch' ? `<div class="card small">🧳 You meet <b>${esc(persona.name)}</b> from ${esc(persona.from)}. Open with something that isn't work.</div>` : '';
     $('.startb').hidden = true; $('.stopb').hidden = false; $('.hintb').hidden = false;
     if ($('.lm').value === 'live') {
       coach = new LiveCoach({ onText: add, onState: s => { if (s === 'closed') end(log.some(l => l.who === 'me')); },
         analyserCb: (inA, outA) => { stopDraw = drawLive($('.cv-live'), inA, (c, w, h) => { const b = new Float32Array(outA.fftSize); outA.getFloatTimeDomainData(b); c.strokeStyle = '#ffb547'; c.beginPath(); for (let i = 0; i < b.length; i += 2) { const x = i / b.length * w, y = h / 2 + b[i] * h * 0.9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }); } });
-      try { await coach.start(instr(), $('.md').value === 'couch' ? 'You are at the event now. Say your first short line.' : null); }
+      try { await coach.start(instr(), isRP() ? 'You are at the event now. Say your first short line.' : null); }
       catch (e) { toast(e.message, 5000); add('ai', '⚠️ ' + e.message + ' — try Lite mode.'); add('turn'); end(); }
     } else {
       liteHist = []; $('.ptt').hidden = false;
-      const isCouch = $('.md').value === 'couch';
+      const isCouch = isRP();
       // Lite turn: audio in → {heard, reply} out
       const turn = async parts => {
         liteHist.push({ role: 'user', parts });

@@ -358,10 +358,9 @@ Object.assign(DRILLS, {
     prompt: 'You walk up to a stranger at a Couchsurfing New Year camp. Say 3 different openers out loud — none about work or where they are from. Then the follow-up you would ask after each.',
     why: '"What do you do?" gets a fact. "What\'s been the best part of the trip?" gets a story, and stories keep conversations alive.',
     howto: ['Use the situation: the place, the food, the event', 'Ask about experiences or feelings, not facts', 'Smile on the first word'] },
-  followchain: { title: 'Follow-up Chain', cat: 'convo', type: 'speak', mins: 2, secs: 75, fw: 'loop',
-    prompt: 'A traveller says: "I just came back from three months in Vietnam." Ask 5 follow-up questions in a row, each building on what they might have answered. Share one small thing about yourself in the middle.',
-    why: 'Follow-up questions, not new topics, are what made people like their partner more in Huang et al. 2017.',
-    howto: ['Each question uses a word from their (imagined) answer', 'No topic jumps', 'One share in the middle'] },
+  followchain: { title: 'Follow-up Chain (live)', cat: 'convo', type: 'coach', preset: 'followup', mins: 5, fw: 'loop',
+    why: 'Follow-up questions, not new topics, are what made people like their partner more in Huang et al. 2017. Here a live partner answers you, so every answer gives you real words to follow up on.',
+    howto: ['They open with one thing about their life; listen for a word to grab', 'Ask about THAT word: "Wait, you ___? How did…?"', 'Aim for 5 follow-ups before any new topic; share one small thing in the middle', 'Stuck? Tap 💡 Hint. Tap End for your scorecard'] },
   sharefirst: { title: 'Share, then Ask', cat: 'convo', type: 'speak', mins: 2, secs: 60, fw: 'loop',
     prompt: 'Do 3 "share-then-ask" pairs: say one small, honest thing about yourself, then ask the matching question. Example: "I almost didn\'t come tonight, I\'m terrible at parties. What made you come?"',
     why: 'People mirror openness. If you only ask, they feel interviewed; if you share first, they share back.',
@@ -393,7 +392,7 @@ Object.assign(DRILLS, {
   story_fail: { title: 'Story: a funny failure', cat: 'story', type: 'speak', mins: 2, secs: 45, fw: 'humour',
     prompt: 'Tell a short self-deprecating story: a time something went hilariously wrong. 45 seconds. Pause before the funny line.',
     why: 'Laughing at yourself signals confidence and makes you approachable.', howto: ['Set the scene fast', 'Pause before the twist', 'Funny word at the very end'] },
-  couch: { title: 'Social Mixer Conversation', cat: 'convo', type: 'coach', mins: 6,
+  couch: { title: 'Social Mixer Conversation', cat: 'convo', type: 'coach', preset: 'couch', mins: 6,
     why: 'Live practice with an AI traveller who behaves like a real person: short answers to boring questions, opens up when you follow up and share. At the end you get a scorecard.',
     howto: ['Open with something that isn\'t work', 'Use the Conversation Loop', 'Tap End for your scorecard'] }
 });
@@ -467,4 +466,12 @@ const MY_PROFILE = {
   goal: 'Be confident and charismatic, hold conversations that don\'t die after "what do you work?", make lasting friends; speak clearly and lead people',
   interests: 'robots and hardware, 3D printing, photography and travel, the gym, his YouTube channel; not into football, knows little about music',
   event: 'Couchsurfing New Year winter camp, 30 Dec – 3 Jan'
+};
+
+/* How interested the role-play partner is. */
+const ATTITUDES = {
+  interested: { label: '😊 Interested', rule: 'You find them interesting: warm, curious, you ask questions back and laugh easily. Still don\'t carry the conversation alone.' },
+  polite: { label: '🙂 Just polite', rule: 'You are polite but not invested: friendly short answers, you rarely ask anything back, you are talking mainly to be nice. You warm up only if they ask real follow-ups, share something personal or make you laugh.' },
+  uninterested: { label: '😐 Not interested', rule: 'You are distracted and not very interested: minimal answers, you glance around, you may say you need to get a drink. You give them a real chance only if they find something you genuinely care about with good follow-ups or humour; then you slowly open up.' },
+  random: { label: '🎲 Surprise me', rule: '' }
 };
