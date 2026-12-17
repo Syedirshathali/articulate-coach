@@ -248,6 +248,7 @@ const G = {
     const gen = ms.filter(m => m.supportedGenerationMethods?.includes('generateContent') && /gemini/.test(m.name) && !/(image|tts|embedding|live|audio|robotics|computer)/.test(m.name));
     const live = ms.filter(m => m.supportedGenerationMethods?.includes('bidiGenerateContent'));
     const flash = gen.filter(m => /flash/.test(m.name) && !/lite/.test(m.name));
+    S.settings.fallbacks = [...flash, ...gen.filter(m => /flash/.test(m.name) && /lite/.test(m.name))].map(m => m.name.replace('models/', '')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
     if (!S.settings.model) S.settings.model = (flash.find(m => !/preview|exp/.test(m.name)) || flash[0] || gen[0])?.name?.replace('models/', '') || '';
     if (!S.settings.liveModel) S.settings.liveModel = (live.find(m => /native-audio/.test(m.name)) || live[0])?.name?.replace('models/', '') || '';
     save(); return { gen, live };
@@ -258,10 +259,28 @@ const G = {
     const body = { contents: [{ role: 'user', parts }], generationConfig: { temperature: temp } };
     if (schema) { body.generationConfig.responseMimeType = 'application/json'; body.generationConfig.responseSchema = schema; }
     if (system) body.systemInstruction = { parts: [{ text: system }] };
-    const r = await fetch(`${this.base}/models/${S.settings.model}:generateContent`, { method: 'POST', headers: this.hdr(), body: JSON.stringify(body) });
-    if (!r.ok) { const t = await r.text(); throw new Error(r.status === 429 ? 'Gemini free-tier limit reached — wait a minute and retry.' : `Gemini ${r.status}: ${t.slice(0, 240)}`); }
-    const j = await r.json(), txt = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    const txt = await this.post(body);
     return schema ? JSON.parse(txt) : txt;
+  },
+  /* High demand (503/500) → retry with backoff; quota (429) or still busy → next model in S.settings.fallbacks. */
+  async post(body) {
+    if (!S.settings.model) await this.autoPick();
+    if (!S.settings.fallbacks?.length) { try { await this.autoPick(); } catch {} }
+    const models = [S.settings.model, ...(S.settings.fallbacks || [])].filter((v, i, a) => v && a.indexOf(v) === i);
+    let last = '';
+    for (const m of models) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let r;
+        try { r = await fetch(`${this.base}/models/${m}:generateContent`, { method: 'POST', headers: this.hdr(), body: JSON.stringify(body) }); }
+        catch { last = 'No internet connection'; await new Promise(z => setTimeout(z, 1500)); continue; }
+        if (r.ok) { const j = await r.json(); return j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || ''; }
+        last = `Gemini ${r.status}`;
+        if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error(`${last}: ${(await r.text()).slice(0, 200)}`);
+        if (r.status === 429) break; // quota for this model: try the next one
+        await new Promise(z => setTimeout(z, 1200 * (attempt + 1) ** 2)); // 503/500: busy, back off
+      }
+    }
+    throw new Error(last === 'Gemini 429' ? 'Gemini free-tier limit reached on all models — wait a minute and retry.' : `Gemini is very busy right now (${last}). Tap retry in a moment.`);
   },
   analyzeSchema: { type: 'OBJECT', properties: {
     transcript: { type: 'STRING' }, word_count: { type: 'INTEGER' },
@@ -756,7 +775,7 @@ function viewCoach(preset) {
     <div class="card"><label>Session</label><select class="md">${modes.map(([k, v]) => `<option value="${k}" ${preset === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <div class="att"><label>Their mood</label><select class="at">${Object.entries(ATTITUDES).map(([k, v]) => `<option value="${k}" ${(S.settings.attitude || 'polite') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
     <div class="cu" hidden><label>What should the coach do?</label><textarea class="ct" placeholder="e.g. Quiz me on my favourite anime arcs and make me retell them with ABT"></textarea></div>
-    <div class="grid2"><div><label>Mode</label><select class="lm"><option value="live">Live (natural voice)</option><option value="lite">Lite (cheapest)</option></select></div>
+    <div class="grid2"><div><label>Mode</label><select class="lm"><option value="live" ${S.settings.coachMode !== 'lite' ? 'selected' : ''}>Live (natural voice)</option><option value="lite" ${S.settings.coachMode === 'lite' ? 'selected' : ''}>Lite (cheapest)</option></select></div>
     <div><label>Voice (Live)</label><select class="vc">${voices.map(([k, v]) => `<option value="${k}" ${S.settings.voice === k ? 'selected' : ''}>${k} · ${v}</option>`).join('')}</select></div></div>
     <p class="mut small lmh"></p></div>
     <div class="who"></div><canvas class="cv-live"></canvas><div class="chat"></div>
@@ -764,7 +783,7 @@ function viewCoach(preset) {
   const hint = () => $('.lmh').textContent = $('.lm').value === 'live'
     ? 'Live: real-time conversation with a natural Gemini voice; you can interrupt it. Processing happens on Google\'s side, so it is light on the phone.'
     : 'Lite: hold to talk; Gemini replies in text and your phone\'s voice reads it. Lowest cost, works on any phone.';
-  $('.lm').onchange = hint; hint();
+  $('.lm').onchange = () => { S.settings.coachMode = $('.lm').value; save(); hint(); }; hint();
   const isRP = () => ['couch', 'followup'].includes($('.md').value);
   $('.md').onchange = () => { $('.cu').hidden = $('.md').value !== 'custom'; $('.att').hidden = !isRP(); };
   $('.att').hidden = !isRP();
@@ -852,7 +871,12 @@ Rate ME like an honest social-skills coach, quoting ME's actual words. overall_s
       coach = new LiveCoach({ onText: add, onState: s => { if (s === 'closed') end(log.some(l => l.who === 'me')); },
         analyserCb: (inA, outA) => { stopDraw = drawLive($('.cv-live'), inA, (c, w, h) => { const b = new Float32Array(outA.fftSize); outA.getFloatTimeDomainData(b); c.strokeStyle = '#ffb547'; c.beginPath(); for (let i = 0; i < b.length; i += 2) { const x = i / b.length * w, y = h / 2 + b[i] * h * 0.9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }); } });
       try { await coach.start(instr(), isRP() ? 'You are at the event now. Say your first short line.' : null); }
-      catch (e) { toast(e.message, 5000); add('ai', '⚠️ ' + e.message + ' — try Lite mode.'); add('turn'); end(); }
+      catch (e) {
+        coach?.stop(); coach = null; stopDraw?.(); ended = true;
+        toast('Live voice is busy — switching to Lite mode', 4000);
+        $('.lm').value = 'lite'; hint(); $('.startb').hidden = false; $('.stopb').hidden = true; $('.hintb').hidden = true;
+        setTimeout(() => $('.startb')?.click(), 400);
+      }
     } else {
       liteHist = []; $('.ptt').hidden = false;
       const isCouch = isRP();
@@ -863,9 +887,16 @@ Rate ME like an honest social-skills coach, quoting ME's actual words. overall_s
         const sys = (isCouch ? '' : coachPersona() + '\n') + instr() + '\nYour reply is read aloud by a phone voice: max 3 short sentences, no markdown, no emojis.';
         const body = { contents: liteHist, systemInstruction: { parts: [{ text: sys }] }, generationConfig: { temperature: 0.8, responseMimeType: 'application/json',
           responseSchema: { type: 'OBJECT', properties: { heard: { type: 'STRING' }, reply: { type: 'STRING' } }, required: ['heard', 'reply'] } } };
-        const res = await fetch(`${G.base}/models/${S.settings.model}:generateContent`, { method: 'POST', headers: G.hdr(), body: JSON.stringify(body) });
-        if (!res.ok) throw new Error(res.status === 429 ? 'Free-tier limit hit, wait a minute' : 'Gemini ' + res.status);
-        const j = JSON.parse((await res.json()).candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '{}');
+        let j;
+        try { j = JSON.parse(await G.post(body) || '{}'); }
+        catch (e) {
+          liteHist.pop(); // keep history clean so the retry resends the same turn
+          const d = document.createElement('div'); d.className = 'msg'; d.style.cssText = 'align-self:center;background:#3a1d1d;font-size:13px';
+          d.innerHTML = `⚠️ ${esc(e.message)}<br><button class="btn sec" style="min-height:34px;padding:6px 10px;margin-top:6px">↻ Retry this turn</button>`;
+          chat.append(d); chat.scrollTop = 1e9; cur = null;
+          $('button', d).onclick = () => { d.remove(); turn(parts).catch(() => {}); };
+          return;
+        }
         if (j.heard) { add('me', j.heard); add('turn'); }
         liteHist[liteHist.length - 1] = { role: 'user', parts: [{ text: j.heard || '(started)' }] }; // keep history as text: cheap
         liteHist.push({ role: 'model', parts: [{ text: j.reply || '…' }] }); add('ai', j.reply || '…'); add('turn'); speak(j.reply || '', 1.05);
