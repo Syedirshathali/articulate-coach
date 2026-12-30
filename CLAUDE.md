@@ -7,7 +7,7 @@ This is a dependency-free PWA. There is no build step, so editing a file is the 
 | `content.js` | All curriculum data: `FRAMEWORKS`, `VOICE` lessons, `DRILLS`, `PASSAGES`, `TWISTERS`, `TOPICS`, the 16-day `PLAN`, `COACH_PERSONA`; conversation track `CONVO` (one `talk` drill + one real-world `mission` per day), Couchsurfer `PERSONAS`, recurring-mistake `HABITS` (tag → fix drill), `LEVELS`, `BADGES` |
 | `app.js` | Logic: mic capture → 16 kHz → `analyze()` (pauses, pitch NSDF, loudness), drawing, Gemini (`G`), `LiveCoach` (Live API WebSocket), `Drive`, the views and the hash router |
 | `speed.js` | Speed Dating Night: `DATERS` (24 personas), timed date flow, notes, scoring queue, results and the Markdown report for Claude. State: `S.speed` |
-| `podcasts.js`, `audio/`, `listen.js` | Srinu's Table: 15 example conversations. Each line has `t` (start, seconds) and, for Srinu, framework `f`, step `s`, reason `w`. Text and MP3 must match, so changing a line means re-recording that episode |
+| `podcasts.js`, `audio/`, `listen.js` | Srinu's Table: 27 example conversations in two series (`series: 'nye'` = making friends alone on New Year's Eve). Each line has `n` (speaker, group scenes only), `t` (start, seconds) and, for Srinu, framework `f`, step `s`, reason `w`. Text and MP3 must match, so changing a line means re-recording that episode |
 | `styles.css`, `index.html`, `sw.js`, `manifest.webmanifest` | Shell, offline cache and install metadata |
 
 ## When the user says "process claude-request.json"

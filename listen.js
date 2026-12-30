@@ -1,4 +1,4 @@
-/* Listen: "Srinu's Table", 15 recorded example conversations. Data: podcasts.js (generated). Audio: audio/<id>.mp3.
+/* Listen: "Srinu's Table": two recorded series. No `series` = the singles party (15); `series: 'nye'` = coming alone to make friends (12, Srinu with the user's kind of work and hobbies). Data: podcasts.js (generated). Audio: audio/<id>.mp3.
    While Srinu speaks, the framework move he is using appears as the teaching point. No Gemini calls. */
 const POD_MOODS = { solo: '🎙️ Srinu alone', interested: '😊 Interested', polite: '🙂 Reserved', uninterested: '😐 Not interested' };
 /* Original drawing: dark skin, round face, acne marks, receding hairline, good shirt */
@@ -14,25 +14,28 @@ const podDone = () => (S.podcasts ||= {});
 
 function viewListen(id) {
   const ep = PODCASTS.find(e => e.id === id); if (ep) return podPlayer(ep);
-  const done = podDone(), group = m => PODCASTS.map((e, i) => [e, i]).filter(([e]) => e.mood === m);
-  M().innerHTML = `<h1>🎧 Srinu's Table</h1><div class="card" style="display:flex;gap:14px;align-items:center">${srinuFace(84)}<div class="grow"><div class="title">Srinu, 29, from Guntur</div><div class="mut small">Tests train brakes. Round, acne, hairline on its way out. Good company because he is curious, not because he has a trick.</div></div></div>
-    <p class="mut small">${PODCASTS.length} short conversations, ${Math.round(PODCASTS.reduce((a, e) => a + e.secs, 0) / 60)} minutes in total. When he speaks, you see which framework he is using and why. Written examples with AI voices; plays without Gemini.</p>
-    ${['solo', 'interested', 'polite', 'uninterested'].map(m => `<h2>${POD_MOODS[m]}</h2>${group(m).map(([e]) => `<div class="card tap ${done[e.id] ? 'done' : ''}" onclick="location.hash='#/listen/${e.id}'"><div class="ic">${done[e.id] ? '✓' : '▶'}</div><div class="grow"><div class="title">${esc(e.title)}</div><div class="mut small">${e.who ? 'With ' + esc(e.who) + ' · ' : ''}${esc(e.place)} · ${mmss(e.secs)}</div></div><div class="chev">›</div></div>`).join('')}`).join('')}`;
+  const done = podDone(), first = PODCASTS.filter(e => !e.series), nye = PODCASTS.filter(e => e.series === 'nye'), mins = a => Math.round(a.reduce((t, e) => t + e.secs, 0) / 60);
+  const card = (e, tag) => `<div class="card tap ${done[e.id] ? 'done' : ''}" onclick="location.hash='#/listen/${e.id}'"><div class="ic">${done[e.id] ? '✓' : '▶'}</div><div class="grow"><div class="title">${esc(e.title)}</div><div class="mut small">${e.who ? 'With ' + esc(e.who) + ' · ' : ''}${esc(e.place)} · ${mmss(e.secs)}${tag ? '<br>' + POD_MOODS[e.mood] : ''}</div></div><div class="chev">›</div></div>`;
+  M().innerHTML = `<h1>🎧 Srinu's Table</h1><div class="card" style="display:flex;gap:14px;align-items:center">${srinuFace(84)}<div class="grow"><div class="title">Srinu, 29, from Guntur</div><div class="mut small">Round, acne, hairline on its way out. Good company because he is curious, not because he has a trick.</div></div></div>
+    <p class="mut small">When he speaks, you see which framework he is using and why. Written examples with AI voices; plays without Gemini.</p>
+    <h2>🌍 Alone on New Year's Eve, making friends</h2><p class="mut small">${nye.length} conversations, ${mins(nye)} minutes. Here Srinu has a life like yours: a doctorate in medical technology, robots, photography, the gym. He arrives alone at a language café and a countdown on a bridge. Listen in order; it is one night.</p>${nye.map(e => card(e, 1)).join('')}
+    <h2>💘 The singles party</h2><p class="mut small">${first.length} conversations, ${mins(first)} minutes. Here Srinu tests train brakes.</p>
+    ${['solo', 'interested', 'polite', 'uninterested'].map(m => `<h3>${POD_MOODS[m]}</h3>${first.filter(e => e.mood === m).map(e => card(e)).join('')}`).join('')}`;
 }
 function podPlayer(ep) {
-  const idx = PODCASTS.indexOf(ep), next = PODCASTS[idx + 1];
+  const next = PODCASTS.slice(PODCASTS.indexOf(ep) + 1).find(e => e.series === ep.series), says = l => l.n || ep.who;
   M().innerHTML = `<p><a href="#/listen" class="mut">‹ All conversations</a></p><h1>${esc(ep.title)}</h1><p class="mut small">${esc(ep.place)}${ep.who ? ` · with ${esc(ep.who)} · ${POD_MOODS[ep.mood]}` : ''}</p>
     <div class="podtop"><div class="card teach" aria-live="polite"><div style="display:flex;gap:12px;align-items:center">${srinuFace(52)}<div class="grow"><div class="tag tf">Teaching point</div><div class="title tm">Press play</div><div class="small mut tw">The framework he uses appears here.</div></div></div></div>
     <div class="row"><button class="btn pl" style="flex:2" disabled>Loading…</button><button class="btn sec bk" aria-label="Previous line">⏮</button><button class="btn sec sp" aria-label="Playback speed">1×</button></div>
     <div class="bar" style="margin-top:8px"><i class="pb" style="width:0"></i></div></div>
     <label style="color:var(--fg)"><input type="checkbox" class="yt" style="width:auto"> Your turn first: pause before each of his lines so I can answer</label>
-    <div class="pod">${ep.lines.map((l, i) => `<div class="msg ${l.f ? 'me' : 'ai'} pl-line" data-i="${i}" role="button" tabindex="0">${l.f ? `<span class="pfw">${esc(l.f)} · ${esc(l.s)}</span>` : `<span class="pfw mut">${esc(ep.who)}</span>`}${esc(l.x)}</div>`).join('')}</div>
+    <div class="pod">${ep.lines.map((l, i) => `<div class="msg ${l.f ? 'me' : 'ai'} pl-line" data-i="${i}" role="button" tabindex="0">${l.f ? `<span class="pfw">${esc(l.f)} · ${esc(l.s)}</span>` : `<span class="pfw mut">${esc(says(l))}</span>`}${esc(l.x)}</div>`).join('')}</div>
     <div class="card fb"><div class="tag">Take away</div><p>${esc(ep.lesson)}</p><p class="small"><b>How it ended:</b> ${esc(ep.outcome)}</p><p class="small"><b>Try it:</b> ${esc(ep.tryit)}</p></div>
-    <div class="row">${next ? `<button class="btn sec nx">Next: ${esc(next.title)}</button>` : ''}<button class="btn sec" onclick="location.hash='#/speed'">💘 Practise it live</button></div>`;
+    <div class="row">${next ? `<button class="btn sec nx">Next: ${esc(next.title)}</button>` : ''}<button class="btn sec" onclick="location.hash='#/${ep.series === 'nye' ? 'coach' : 'speed'}'">${ep.series === 'nye' ? '🎙️ Practise in Social Mixer' : '💘 Practise it live'}</button></div>`;
   const au = new Audio(), els = [...M().querySelectorAll('.pl-line')], pl = $('.pl'); let cur = -1, url = null, raf = null, gone = false, asked = -1;
   const show = i => {
     if (i === cur) return; cur = i; els.forEach((e, k) => e.classList.toggle('now', k === i)); const l = ep.lines[i]; if (!l) return;
-    if (l.f) { $('.tf').textContent = l.f; $('.tm').textContent = l.s; $('.tw').textContent = l.w; } else { $('.tf').textContent = 'Listen for the hook'; $('.tm').textContent = `${ep.who} is speaking`; $('.tw').textContent = 'Which word would you pick up?'; }
+    if (l.f) { $('.tf').textContent = l.f; $('.tm').textContent = l.s; $('.tw').textContent = l.w; } else { $('.tf').textContent = 'Listen for the hook'; $('.tm').textContent = `${says(l)} is speaking`; $('.tw').textContent = 'Which word would you pick up?'; }
     $('.teach').classList.toggle('on', !!l.f); els[i].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   };
   const at = t => { let i = 0; while (i + 1 < ep.lines.length && ep.lines[i + 1].t <= t + .02) i++; return i; };

@@ -1395,5 +1395,1004 @@ const PODCASTS = [
     "w": "He ends on the reason he came."
    }
   ]
+ },
+ {
+  "id": "nye-intro",
+  "title": "Same Srinu, your life",
+  "who": "",
+  "mood": "solo",
+  "place": "On the train to Nuremberg",
+  "outcome": "He has a plan for the night, and it is small.",
+  "lesson": "Go in with a tiny goal you control: three conversations, not three friends.",
+  "tryit": "Say your own goal for the night out loud. Make it something you can do even if nobody helps you.",
+  "secs": 57.4,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "It's New Year's Eve, and I'm on a train to a city where I know nobody.",
+    "f": "Hook → Story → Point",
+    "s": "Hook",
+    "w": "He starts with where he is right now."
+   },
+   {
+    "t": 6.13,
+    "x": "I'm Srinu. I came from India to study, and I stayed in Germany for a doctorate.",
+    "f": "Past → Present → Future",
+    "s": "Past",
+    "w": "One line of background."
+   },
+   {
+    "t": 12.59,
+    "x": "Doctors look inside people with a tiny camera, and it takes years to learn, but nobody wants to be the first patient. So I build a simulator they can practise on.",
+    "f": "ABT",
+    "s": "And, but, therefore",
+    "w": "His whole job in one breath, with no jargon."
+   },
+   {
+    "t": 24.45,
+    "x": "After work I build small robots, I take photos of strangers' shadows, and I go to the gym mostly for the shower.",
+    "f": "Rule of Three",
+    "s": "Three real things",
+    "w": "Three doors that other people can walk through."
+   },
+   {
+    "t": 33.53,
+    "x": "My friends are away. I had two choices tonight, my sofa or this train. The sofa was closer.",
+    "f": "Hook → Story → Point",
+    "s": "Story",
+    "w": "He says the uncomfortable part plainly."
+   },
+   {
+    "t": 41.13,
+    "x": "Being alone tonight doesn't mean something is wrong with me. It means I need to say hello first.",
+    "f": "What / So what / Now what",
+    "s": "So what",
+    "w": "He takes the pressure off."
+   },
+   {
+    "t": 48.56,
+    "x": "So my goal isn't to make ten friends. It's three real conversations, and one person's name that I still know tomorrow.",
+    "f": "What / So what / Now what",
+    "s": "Now what",
+    "w": "A small goal he controls."
+   }
+  ]
+ },
+ {
+  "id": "nye-arrive",
+  "title": "Walking in alone",
+  "who": "Klara",
+  "mood": "interested",
+  "place": "Language café, at the door",
+  "outcome": "Two minutes later he is sitting at a table.",
+  "lesson": "Tell the host you came alone. Helping people like you is what the host is there for.",
+  "tryit": "Learn this line: \"It's my first time here. Who should I meet?\"",
+  "secs": 59.2,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "Hi, I'm Srinu. It's my first time here, and I came alone. How does this work?",
+    "f": "Conversation Loop",
+    "s": "Open",
+    "w": "He goes to the host first, and not to a corner with his phone."
+   },
+   {
+    "t": 6.7,
+    "x": "Welcome! I'm Klara, I help run it. You pick a language, you sit down, and you talk. That's the whole system."
+   },
+   {
+    "t": 12.91,
+    "x": "I like that system. Who should I meet first?",
+    "f": "Conversation Loop",
+    "s": "Ask",
+    "w": "He asks for a person, which is easier to answer than \"where should I sit\"."
+   },
+   {
+    "t": 16.2,
+    "x": "Good question. What do you like, when you're not working?"
+   },
+   {
+    "t": 19.3,
+    "x": "Building robots, taking photos, and eating other people's food.",
+    "f": "Rule of Three",
+    "s": "Short list",
+    "w": "Three quick hooks. He does not explain them."
+   },
+   {
+    "t": 24.29,
+    "x": "Then the table by the window. Someone there brought homemade pierogi."
+   },
+   {
+    "t": 28.65,
+    "x": "Perfect. And you, how did you end up running this on New Year's Eve?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He stays with Klara a moment. She is a person too."
+   },
+   {
+    "t": 33.74,
+    "x": "I moved here two years ago and knew no one. I came to this café, and I sat in that corner for an hour."
+   },
+   {
+    "t": 40.21,
+    "x": "What got you out of the corner?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He asks what changed."
+   },
+   {
+    "t": 42.85,
+    "x": "A woman asked me to hold her soup. Honestly. That was it."
+   },
+   {
+    "t": 46.74,
+    "x": "So I should find somebody with soup. That's better advice than I had on the train.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "He links her story to his moment."
+   },
+   {
+    "t": 52.46,
+    "x": "Ha! Come on, I'll introduce you. What was your name again?"
+   },
+   {
+    "t": 56.27,
+    "x": "Srinu. And you're Klara, with the soup.",
+    "f": "Conversation Loop",
+    "s": "Use names",
+    "w": "He repeats both names, so they stick."
+   }
+  ]
+ },
+ {
+  "id": "nye-work",
+  "title": "\"So, what do you do?\"",
+  "who": "Marek",
+  "mood": "polite",
+  "place": "Language café, window table",
+  "outcome": "The talk survives the work question and gets better.",
+  "lesson": "Answer in one breath, then hand over a question that is not about work.",
+  "tryit": "Say your job in one sentence, then add: \"What do you do that you'd do for free?\"",
+  "secs": 68.0,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "So, what do you do?"
+   },
+   {
+    "t": 2.13,
+    "x": "Doctors learn to steer a tiny camera through the body, but practising on real people is scary. So I build a machine they can practise on.",
+    "f": "ABT",
+    "s": "And, but, therefore",
+    "w": "One breath. A picture and a problem, with no technical words."
+   },
+   {
+    "t": 12.4,
+    "x": "Wow. Okay. That sounds complicated."
+   },
+   {
+    "t": 15.62,
+    "x": "Most days it's glue, cables, and a rubber stomach that looks at me.",
+    "f": "Rule of Three",
+    "s": "Make it light",
+    "w": "He makes it human and does not add details."
+   },
+   {
+    "t": 20.67,
+    "x": "A rubber stomach!"
+   },
+   {
+    "t": 22.28,
+    "x": "He's called Kevin. But enough about Kevin. What do you do that you'd do for free?",
+    "f": "Conversation Loop",
+    "s": "Hand over",
+    "w": "Here chats often die. He moves on from work himself."
+   },
+   {
+    "t": 27.74,
+    "x": "For free? I repair old radios. My wife says we now live in a radio museum."
+   },
+   {
+    "t": 34.23,
+    "x": "Which one would you save if the house was on fire?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He asks about one single radio."
+   },
+   {
+    "t": 38.31,
+    "x": "My grandfather's. It only gets one station, and it's in Hungarian. Nobody in my family speaks Hungarian."
+   },
+   {
+    "t": 46.52,
+    "x": "And you still listen to it?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He wants the feeling and not the electronics."
+   },
+   {
+    "t": 48.78,
+    "x": "Every Sunday. It sounds like his kitchen."
+   },
+   {
+    "t": 51.84,
+    "x": "I understand that. I take photos, and the ones I keep are never the good ones. They're the ones that sound like somewhere.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "His hobby fits here, in one line."
+   },
+   {
+    "t": 60.11,
+    "x": "Photos that sound like somewhere. I like that. Do you have one with you?"
+   },
+   {
+    "t": 64.99,
+    "x": "One. Then you have to show me the radio.",
+    "f": "Conversation Loop",
+    "s": "Thread",
+    "w": "Now showing the phone is an answer, and not a presentation."
+   }
+  ]
+ },
+ {
+  "id": "nye-table",
+  "title": "Three at the table",
+  "who": "Noor and Diego",
+  "mood": "polite",
+  "place": "Language café, shared table",
+  "outcome": "He connects two people, and they both turn to him.",
+  "lesson": "In a group you do not need to be the funniest. Be the one who connects people.",
+  "tryit": "Link two people out loud: \"Wait, you two have the same problem.\"",
+  "secs": 59.0,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "I've been in Germany for six months, and I still can't open a window correctly.",
+    "n": "Noor"
+   },
+   {
+    "t": 5.85,
+    "x": "There's a correct way? I just stay warm and suffer.",
+    "n": "Diego"
+   },
+   {
+    "t": 9.07,
+    "x": "My landlord sent me a drawing. With arrows.",
+    "f": "Conversation Loop",
+    "s": "Listen, then add",
+    "w": "He joins what is already there with one small line."
+   },
+   {
+    "t": 12.66,
+    "x": "No! Did it help?",
+    "n": "Noor"
+   },
+   {
+    "t": 14.16,
+    "x": "I can now open it in three positions. Two of them are on purpose.",
+    "f": "Rule of Three",
+    "s": "Twist",
+    "w": "Short, and the joke is on him."
+   },
+   {
+    "t": 19.35,
+    "x": "I need this drawing.",
+    "n": "Diego"
+   },
+   {
+    "t": 21.21,
+    "x": "Noor, what else did nobody warn you about?",
+    "f": "Conversation Loop",
+    "s": "Include the quiet one",
+    "w": "Noor started the topic, so he gives it back to her."
+   },
+   {
+    "t": 24.6,
+    "x": "Sundays. I went out to buy milk, and the whole city was closed. I thought something terrible had happened.",
+    "n": "Noor"
+   },
+   {
+    "t": 31.32,
+    "x": "Diego, you looked very guilty just now. Same Sunday?",
+    "f": "Conversation Loop",
+    "s": "Connect two people",
+    "w": "He links them. This is the most useful move at a table."
+   },
+   {
+    "t": 35.81,
+    "x": "Same Sunday! I ate rice with ketchup. I'm a chef. Please don't tell anyone.",
+    "n": "Diego"
+   },
+   {
+    "t": 40.59,
+    "x": "A chef! What would you cook if the shops were open and all of us came over?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "A chef with ketchup. He follows the contradiction."
+   },
+   {
+    "t": 45.69,
+    "x": "Arroz con pollo. For ten people. I only know how to cook for ten.",
+    "n": "Diego"
+   },
+   {
+    "t": 50.25,
+    "x": "We are three. We need seven more friends.",
+    "n": "Noor"
+   },
+   {
+    "t": 52.99,
+    "x": "It's New Year's Eve and we're in a room full of people. I think we can find seven.",
+    "f": "Conversation Loop",
+    "s": "Turn it into a plan",
+    "w": "A joke with a real offer inside."
+   }
+  ]
+ },
+ {
+  "id": "nye-football",
+  "title": "They all talk about football",
+  "who": "Ben",
+  "mood": "polite",
+  "place": "At the bar",
+  "outcome": "He knows nothing about it and still has a good talk.",
+  "lesson": "You do not need to know the topic. Ask what it means to the person.",
+  "tryit": "Try: \"I know nothing about this. What am I missing?\"",
+  "secs": 63.8,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "Did you see the match on Saturday? Unbelievable. Who do you support?"
+   },
+   {
+    "t": 5.17,
+    "x": "Nobody. I know nothing about football, and I'm ready to be educated.",
+    "f": "Conversation Loop",
+    "s": "Honest share",
+    "w": "He does not fake it. Faking ends in thirty seconds."
+   },
+   {
+    "t": 10.55,
+    "x": "Nothing? Come on. Nothing at all?"
+   },
+   {
+    "t": 13.37,
+    "x": "There's a ball, there are two nets, and somebody's always lying on the grass.",
+    "f": "Rule of Three",
+    "s": "Twist",
+    "w": "He makes his ignorance fun."
+   },
+   {
+    "t": 18.78,
+    "x": "Ha! That's actually most of it."
+   },
+   {
+    "t": 21.28,
+    "x": "What's your first memory of it?",
+    "f": "Conversation Loop",
+    "s": "Ask about the person",
+    "w": "He leaves the sport and goes to Ben."
+   },
+   {
+    "t": 23.89,
+    "x": "My dad carrying me on his shoulders. I was five. I couldn't see the game, only the lights."
+   },
+   {
+    "t": 30.23,
+    "x": "Only the lights. Did you even know who won?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He picks the lights and not the score."
+   },
+   {
+    "t": 33.5,
+    "x": "No idea. I just remember he sang the whole way home. He never sang."
+   },
+   {
+    "t": 38.98,
+    "x": "That's a good thing to keep.",
+    "f": "Conversation Loop",
+    "s": "Listen",
+    "w": "He lets it land."
+   },
+   {
+    "t": 41.35,
+    "x": "Yeah. I haven't told anyone that in ages. What's yours, then? What did your dad do?"
+   },
+   {
+    "t": 47.53,
+    "x": "He opened things. Radios, fans, one time the neighbour's scooter. I held the torch. I think that's why I build robots.",
+    "f": "Hook → Story → Point",
+    "s": "Story",
+    "w": "A matching story, three short sentences."
+   },
+   {
+    "t": 56.62,
+    "x": "Did he put the scooter back together?"
+   },
+   {
+    "t": 59.11,
+    "x": "Mostly. There was one screw left over. We never told the neighbour.",
+    "f": "Hook → Story → Point",
+    "s": "Point",
+    "w": "He ends on the laugh and stops."
+   }
+  ]
+ },
+ {
+  "id": "nye-music",
+  "title": "\"What music are you into?\"",
+  "who": "Lucía",
+  "mood": "interested",
+  "place": "In a loud bar",
+  "outcome": "She sends him three songs, so now they have each other's number.",
+  "lesson": "If you do not know much, ask for a guide. People love to give one song.",
+  "tryit": "Ask: \"If I could only hear one song tonight, which one?\"",
+  "secs": 63.0,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "I love this song! What music are you into?"
+   },
+   {
+    "t": 3.59,
+    "x": "Honestly, I'm a beginner. I listen to whatever the gym is playing.",
+    "f": "Conversation Loop",
+    "s": "Honest share",
+    "w": "Short and true, with no apology."
+   },
+   {
+    "t": 8.41,
+    "x": "No! That's so sad! We have to fix this."
+   },
+   {
+    "t": 11.69,
+    "x": "Please do. If I could only hear one song this year, which one? You have two hours of this year left.",
+    "f": "Conversation Loop",
+    "s": "Ask for a guide",
+    "w": "He gives her a fun job."
+   },
+   {
+    "t": 19.09,
+    "x": "Oh, the pressure! Okay. There's an old one my aunt used to clean the house to."
+   },
+   {
+    "t": 24.5,
+    "x": "What kind of cleaning? Happy cleaning, or angry cleaning?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "The aunt is more interesting than the song title."
+   },
+   {
+    "t": 28.65,
+    "x": "Angry! With the volume at maximum! And we all had to lift our feet."
+   },
+   {
+    "t": 33.64,
+    "x": "In my house it was my mother, a broom, and film songs from the nineties. We also lifted our feet.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "He has the same picture from home."
+   },
+   {
+    "t": 41.16,
+    "x": "It's the same woman! Every country has her."
+   },
+   {
+    "t": 44.77,
+    "x": "So what's the song you'd clean to, in your own flat?",
+    "f": "Conversation Loop",
+    "s": "Thread",
+    "w": "He picks up \"every country\" and opens it wider."
+   },
+   {
+    "t": 48.6,
+    "x": "I'm too embarrassed. I'll send it to you, but you can't judge me."
+   },
+   {
+    "t": 53.06,
+    "x": "No judging. Send me three, and I'll send you the song with the broom. What's your number?",
+    "f": "Conversation Loop",
+    "s": "Clear invitation",
+    "w": "He takes the offer and gives something back."
+   },
+   {
+    "t": 59.04,
+    "x": "Deal. But listen to them properly, not in the gym."
+   }
+  ]
+ },
+ {
+  "id": "nye-closed",
+  "title": "The group that stays closed",
+  "who": "A closed circle",
+  "mood": "uninterested",
+  "place": "By the stairs",
+  "outcome": "He tries once, sees the signs and walks on after a minute.",
+  "lesson": "Some circles are old friends catching up. It is not about you. One try, then move.",
+  "tryit": "Watch feet and shoulders. If nobody turns towards you after one try, smile and go.",
+  "secs": 45.4,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "And then she actually called him! At work! On a Monday!"
+   },
+   {
+    "t": 3.74,
+    "x": "Sorry, I only heard Monday, and it already sounds bad.",
+    "f": "Conversation Loop",
+    "s": "Listen first",
+    "w": "He waits for a small gap before he speaks."
+   },
+   {
+    "t": 7.86,
+    "x": "Ha, yeah. It's a long story. So anyway, he picks up the phone."
+   },
+   {
+    "t": 11.79,
+    "x": "They laughed, and then the circle closed again. Nobody moved their feet.",
+    "f": "What / So what / Now what",
+    "s": "What",
+    "w": "He notices the facts: no names, no questions, no one turned."
+   },
+   {
+    "t": 16.99,
+    "x": "Do you all know each other from work?",
+    "f": "Conversation Loop",
+    "s": "One light try",
+    "w": "One more small line is fine. A third would be pushing."
+   },
+   {
+    "t": 19.92,
+    "x": "School, actually. We only meet once a year. So anyway."
+   },
+   {
+    "t": 23.44,
+    "x": "Once a year! Then I'll let you catch up. Have a good one.",
+    "f": "Graceful exit",
+    "s": "Wish well",
+    "w": "He leaves with a warm line and does not wait to be pushed out."
+   },
+   {
+    "t": 27.48,
+    "x": "Thanks, mate. Happy New Year!"
+   },
+   {
+    "t": 29.47,
+    "x": "That wasn't a no to me. They have one evening a year, and I walked into the middle of it.",
+    "f": "What / So what / Now what",
+    "s": "So what",
+    "w": "He reads it correctly. It has nothing to do with his face or his accent."
+   },
+   {
+    "t": 36.02,
+    "x": "So I look for someone standing alone, or two people who stand in a V and not in a circle. There. The man with the board games.",
+    "f": "What / So what / Now what",
+    "s": "Now what",
+    "w": "He looks for open signs and acts within a minute."
+   }
+  ]
+ },
+ {
+  "id": "nye-oneword",
+  "title": "One-word answers",
+  "who": "Jonas",
+  "mood": "uninterested",
+  "place": "Next to the board games",
+  "outcome": "Jonas does not open up. Srinu leaves without taking it home.",
+  "lesson": "Two open questions and one share. If nothing comes back, stop working and say goodbye.",
+  "tryit": "Count your questions. After the second short answer, share something or leave.",
+  "secs": 41.9,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "Have you played this one? The box looks like a tax form.",
+    "f": "Conversation Loop",
+    "s": "Open",
+    "w": "An easy comment about what they both see."
+   },
+   {
+    "t": 4.47,
+    "x": "Yeah."
+   },
+   {
+    "t": 5.57,
+    "x": "What's the best part of it?",
+    "f": "Conversation Loop",
+    "s": "Ask",
+    "w": "An open question that cannot be answered with yes."
+   },
+   {
+    "t": 7.68,
+    "x": "It's all right, I guess."
+   },
+   {
+    "t": 9.33,
+    "x": "I'm bad at games. I build robots, and even they beat me.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "He stops asking and gives something. This is not an interview."
+   },
+   {
+    "t": 13.78,
+    "x": "Okay."
+   },
+   {
+    "t": 14.96,
+    "x": "Would you like to play a round, or are you happy just watching?",
+    "f": "Conversation Loop",
+    "s": "Kind check",
+    "w": "He offers a choice, so Jonas can say no easily."
+   },
+   {
+    "t": 19.28,
+    "x": "Just watching. I'm a bit tired."
+   },
+   {
+    "t": 21.55,
+    "x": "Fair enough. It's a good place to watch from. I'm Srinu, by the way. Come over if you change your mind.",
+    "f": "Graceful exit",
+    "s": "Accept",
+    "w": "No pushing, no sulking and no joke about it."
+   },
+   {
+    "t": 28.72,
+    "x": "Jonas. Thanks."
+   },
+   {
+    "t": 30.26,
+    "x": "I don't know why he was quiet. Tired, shy, sad, or he just didn't want to talk. All of those are allowed.",
+    "f": "What / So what / Now what",
+    "s": "So what",
+    "w": "He does not invent a reason that hurts."
+   },
+   {
+    "t": 38.25,
+    "x": "That was a real try, and it counts. Next one.",
+    "f": "What / So what / Now what",
+    "s": "Now what",
+    "w": "Back to his own small goal."
+   }
+  ]
+ },
+ {
+  "id": "nye-photo",
+  "title": "Photos on the bridge",
+  "who": "Aisha",
+  "mood": "interested",
+  "place": "On the bridge, eleven o'clock",
+  "outcome": "A group of strangers now wants him in the picture.",
+  "lesson": "Your hobby can open doors when it does something for other people.",
+  "tryit": "Offer one useful thing: \"Do you want one with all of you in it?\"",
+  "secs": 59.5,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "That's a very short arm for five people. Shall I take it?",
+    "f": "Conversation Loop",
+    "s": "Offer something",
+    "w": "He sees a need: one arm, five faces."
+   },
+   {
+    "t": 4.59,
+    "x": "Oh, yes please! We've tried nine times. Someone always has no head."
+   },
+   {
+    "t": 8.96,
+    "x": "Okay. Don't look at me. Look at the person who arrived last.",
+    "f": "Conversation Loop",
+    "s": "Give a fun instruction",
+    "w": "He makes it a small game. His hobby is useful here."
+   },
+   {
+    "t": 13.47,
+    "x": "Ha! That's Omar! Omar, everyone's looking at you!"
+   },
+   {
+    "t": 16.73,
+    "x": "There it is. That's the one. People look like themselves when they're laughing at Omar.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "One line about photography, and only one."
+   },
+   {
+    "t": 22.8,
+    "x": "Oh, this is really good. Are you a photographer?"
+   },
+   {
+    "t": 25.88,
+    "x": "Only on weekends. I mostly photograph shadows and other people's backs. How do you all know each other?",
+    "f": "Conversation Loop",
+    "s": "Modest answer",
+    "w": "He gives a short answer and then a question."
+   },
+   {
+    "t": 33.36,
+    "x": "We don't! We met at the meetup two hours ago. I came alone."
+   },
+   {
+    "t": 37.23,
+    "x": "So did I. I nearly stayed on my sofa.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "He finds what they have in common and says it."
+   },
+   {
+    "t": 40.5,
+    "x": "Me too! I had my pyjamas on already. What made you come?"
+   },
+   {
+    "t": 44.4,
+    "x": "I didn't want to start the year by waiting for someone to call me. So I thought, I'll go and stand next to people.",
+    "f": "PREP",
+    "s": "Point and reason",
+    "w": "An honest answer in two sentences."
+   },
+   {
+    "t": 51.77,
+    "x": "That's exactly it. Come, stand next to us. Omar, take one with him in it!"
+   },
+   {
+    "t": 56.46,
+    "x": "Omar, please. Try to keep my head.",
+    "f": "Conversation Loop",
+    "s": "Say yes",
+    "w": "He accepts at once, and he uses the name."
+   }
+  ]
+ },
+ {
+  "id": "nye-home",
+  "title": "Someone who misses home",
+  "who": "Wei",
+  "mood": "polite",
+  "place": "On the bridge, by the wall",
+  "outcome": "They call their mothers together, and plan a dinner.",
+  "lesson": "When someone says something real, do not fix it. Ask one more question and stay.",
+  "tryit": "Try: \"What would you be doing there right now?\"",
+  "secs": 61.6,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "It's already New Year at home. They called me six hours ago. They were all eating."
+   },
+   {
+    "t": 5.2,
+    "x": "What was on the table?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He asks for the picture, and he does not say \"cheer up\"."
+   },
+   {
+    "t": 7.33,
+    "x": "Dumplings. My father makes them, and he makes them very badly. Everyone lies to him."
+   },
+   {
+    "t": 12.75,
+    "x": "In my family it's my uncle and his mutton curry. We all say, wow. Then we drink a lot of water.",
+    "f": "Conversation Loop",
+    "s": "Share",
+    "w": "The same feeling from his side, kept short."
+   },
+   {
+    "t": 20.16,
+    "x": "Ha. Yes. The same face. Wow, so good."
+   },
+   {
+    "t": 23.23,
+    "x": "What do you miss most, tonight?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "He goes one step deeper, gently."
+   },
+   {
+    "t": 25.54,
+    "x": "The noise. Here I live alone. It's very quiet. I turn on the television so someone is talking."
+   },
+   {
+    "t": 31.63,
+    "x": "I do that with videos. Somebody's fixing a clock while I eat.",
+    "f": "Conversation Loop",
+    "s": "Listen",
+    "w": "He says he knows it. No advice."
+   },
+   {
+    "t": 36.34,
+    "x": "Really? I thought it was only me."
+   },
+   {
+    "t": 38.86,
+    "x": "It isn't only you. I think half this bridge does it.",
+    "f": "PREP",
+    "s": "Point",
+    "w": "A clear, kind sentence. It is what Wei needed to hear."
+   },
+   {
+    "t": 42.59,
+    "x": "Then maybe half this bridge should eat together sometimes."
+   },
+   {
+    "t": 46.34,
+    "x": "Let's start with two people. You bring the terrible dumplings, and I'll cook a terrible curry. Are you free on Saturday?",
+    "f": "Conversation Loop",
+    "s": "Turn it into a plan",
+    "w": "He makes the idea small, with a day."
+   },
+   {
+    "t": 54.34,
+    "x": "Saturday. But you have to say, wow."
+   },
+   {
+    "t": 56.96,
+    "x": "I'll say wow, I'll drink water, and I'll ask for the recipe.",
+    "f": "Rule of Three",
+    "s": "Callback",
+    "w": "He uses their shared joke to close."
+   }
+  ]
+ },
+ {
+  "id": "nye-midnight",
+  "title": "Midnight, and what comes after",
+  "who": "Aisha",
+  "mood": "interested",
+  "place": "On the bridge, two minutes to twelve",
+  "outcome": "He goes home with a group chat and a date in it.",
+  "lesson": "Friendship starts with the second meeting. Fix it before you leave.",
+  "tryit": "Name a day and a thing: \"Saturday, coffee, the four of us. Who's in?\"",
+  "secs": 52.7,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "Two minutes! Quick, everyone says one thing they want next year."
+   },
+   {
+    "t": 4.29,
+    "x": "I want to finish my doctorate, and I want a table that needs more chairs.",
+    "f": "PREP",
+    "s": "Point",
+    "w": "Short and real. Everybody is waiting for their turn."
+   },
+   {
+    "t": 9.14,
+    "x": "More chairs! That's lovely. I want to stop saying sorry to doors."
+   },
+   {
+    "t": 13.39,
+    "x": "To doors? How often?",
+    "f": "Conversation Loop",
+    "s": "Follow up",
+    "w": "Even with two minutes left he listens."
+   },
+   {
+    "t": 15.5,
+    "x": "Every day! I walk into them, and I apologise. Oh, it's starting. Ten! Nine! Eight!"
+   },
+   {
+    "t": 20.75,
+    "x": "Seven! Six! Omar, your hat's falling! Three! Two!",
+    "f": "Conversation Loop",
+    "s": "Be there",
+    "w": "Phone away. This is not a moment to film."
+   },
+   {
+    "t": 24.59,
+    "x": "Happy New Year! Happy New Year, Srinu!"
+   },
+   {
+    "t": 27.47,
+    "x": "Happy New Year, Aisha! And to you, Omar!",
+    "f": "Conversation Loop",
+    "s": "Use names",
+    "w": "A name turns a stranger into someone you know."
+   },
+   {
+    "t": 30.96,
+    "x": "I can't believe I nearly stayed at home for this."
+   },
+   {
+    "t": 33.96,
+    "x": "Let's not lose it. Coffee next Sunday, the people from the photo. Who's in?",
+    "f": "Conversation Loop",
+    "s": "Clear invitation",
+    "w": "Everyone says \"we should meet again\". He gives it a day."
+   },
+   {
+    "t": 39.62,
+    "x": "Me! Omar too. How do we do it?"
+   },
+   {
+    "t": 42.18,
+    "x": "I'll make a group, and I'll send the photo there first. Put your number in here.",
+    "f": "Conversation Loop",
+    "s": "Make it easy",
+    "w": "He does the small work himself, right now."
+   },
+   {
+    "t": 47.56,
+    "x": "What's the group called?"
+   },
+   {
+    "t": 49.53,
+    "x": "Doors, dumplings, and Omar's head.",
+    "f": "Rule of Three",
+    "s": "Callback",
+    "w": "The jokes of the night become the name."
+   }
+  ]
+ },
+ {
+  "id": "nye-morning",
+  "title": "New Year's morning",
+  "who": "",
+  "mood": "solo",
+  "place": "At home, with tea",
+  "outcome": "He sends one message, and that is the whole job.",
+  "lesson": "Send the message within a day. Mention one detail, and nothing clever.",
+  "tryit": "Write it now: \"Good to meet you last night. I'm still thinking about the...\"",
+  "secs": 54.6,
+  "series": "nye",
+  "lines": [
+   {
+    "t": 0.4,
+    "x": "I spoke to nine people. One group didn't want company, and one man only wanted to watch board games.",
+    "f": "What / So what / Now what",
+    "s": "What",
+    "w": "The facts, the quiet ones too."
+   },
+   {
+    "t": 8.06,
+    "x": "But I took a photo of five strangers, I heard about a radio that speaks Hungarian, and I said happy New Year to people whose names I knew.",
+    "f": "What / So what / Now what",
+    "s": "What",
+    "w": "And the good facts. These are easy to skip."
+   },
+   {
+    "t": 18.87,
+    "x": "The best talks weren't about my work, and I wasn't very interesting in them. I was interested.",
+    "f": "What / So what / Now what",
+    "s": "So what",
+    "w": "What worked, in one sentence."
+   },
+   {
+    "t": 25.57,
+    "x": "One night doesn't make a friend. It makes a first page. The second page is a message.",
+    "f": "PREP",
+    "s": "Point",
+    "w": "He is realistic about friendship."
+   },
+   {
+    "t": 32.31,
+    "x": "So this is what I wrote to Wei. Good morning. I had noodles for breakfast, and I said wow. Saturday at six?",
+    "f": "Conversation Loop",
+    "s": "Follow up by message",
+    "w": "One detail, one plan. That is enough."
+   },
+   {
+    "t": 40.42,
+    "x": "He may answer today, or in three days, or not at all. I did my half.",
+    "f": "Conversation Loop",
+    "s": "Leave space",
+    "w": "He does not check his phone every minute."
+   },
+   {
+    "t": 46.21,
+    "x": "I'm back on my sofa now. It's the same sofa. It just feels like somewhere I came back to, and not somewhere I stayed.",
+    "f": "Hook → Story → Point",
+    "s": "Point",
+    "w": "He ends where he started: the sofa."
+   }
+  ]
  }
 ];
