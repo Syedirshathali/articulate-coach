@@ -47,3 +47,5 @@ details summary{cursor:pointer;font-weight:700}code{background:var(--card2);padd
 .ring{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,var(--card) 58%,transparent 59%),conic-gradient(var(--acc) var(--p,0%),var(--line) 0)}
 .ring span{font-weight:800;font-size:14px}
 [hidden]{display:none!important}
+.podtop{position:sticky;top:48px;z-index:4;background:var(--bg);padding:4px 0 10px}.podtop .card{margin:4px 0 8px;min-height:104px}.teach.on{border-color:var(--acc)}
+.pod{display:flex;flex-direction:column;gap:8px;margin:12px 0}.pl-line{cursor:pointer;opacity:.62}.pl-line.now{opacity:1;outline:2px solid var(--acc2)}.pfw{display:block;font-size:12px;font-weight:700;color:var(--acc)}.pfw.mut{color:var(--mut)}

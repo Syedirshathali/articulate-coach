@@ -560,6 +560,7 @@ function viewToday() {
       <div class="grow"><div class="title">Lv ${level().n} · ${esc(level().name)}</div><div class="bar" style="margin:6px 0"><i style="width:${level().pct}%"></i></div><div class="mut small">${level().nextName ? `${level().toNext} XP to ${esc(level().nextName)}` : 'Max level'} · 🏅 ${earnedBadges().length}/${BADGES.length} badges</div></div></div>
     ${(() => { const h = activeHabit(); if (!h) return ''; const H = HABITS[h[0]]; return H ? `<div class="card tap" onclick="location.hash='#/drill/${H.drill}'"><div class="ic">🔁</div><div class="grow"><div class="title">Habit to break: ${esc(H.label)}</div><div class="mut small">Seen ${h[1].count}× · clean streak ${h[1].clean}/3 · tap for the fix drill</div></div><div class="chev">›</div></div>` : ''; })()}
     <div class="card tap" onclick="location.hash='#/speed'"><div class="ic">💘</div><div class="grow"><div class="title">Speed Dating Night</div><div class="mut small">${S.speed?.active ? `Continue: ${S.speed.active.dates.length} of ${S.speed.active.order.length} dates done` : 'Timed dates with 24 people, then matches and analysis'}</div></div><div class="chev">›</div></div>
+    <div class="card tap" onclick="location.hash='#/listen'"><div class="ic">🎧</div><div class="grow"><div class="title">Srinu’s Table</div><div class="mut small">15 example conversations to listen to</div></div><div class="chev">›</div></div>
     <h1>Day ${n}: ${esc(d.theme)}</h1>
     <div class="bar"><i style="width:${done / tasks.length * 100}%"></i></div><p class="mut small">${done}/${tasks.length} done · ~${tasks.length * 4} min · daily goal: every card (+${tasks.length * 20} XP)</p>
     ${tasks.map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('')}
@@ -682,7 +683,7 @@ function viewLesson(l, back = '', done) {
 }
 
 function viewLearn() {
-  M().innerHTML = `<h1>Learn</h1><h2>Script frameworks</h2>${FRAMEWORKS.map(f => `<div class="card tap" onclick="location.hash='#/lesson/f:${f.id}'"><div class="ic">🧩</div><div class="grow"><div class="title">${esc(f.name)}</div><div class="mut small">${esc(f.tagline)}</div></div><div class="chev">›</div></div>`).join('')}
+  M().innerHTML = `<h1>Learn</h1><div class="card tap" onclick="location.hash='#/listen'"><div class="ic">🎧</div><div class="grow"><div class="title">Srinu’s Table</div><div class="mut small">Listen to 15 conversations, with the framework shown as he speaks</div></div><div class="chev">›</div></div><h2>Script frameworks</h2>${FRAMEWORKS.map(f => `<div class="card tap" onclick="location.hash='#/lesson/f:${f.id}'"><div class="ic">🧩</div><div class="grow"><div class="title">${esc(f.name)}</div><div class="mut small">${esc(f.tagline)}</div></div><div class="chev">›</div></div>`).join('')}
     <h2>Voice science</h2>${VOICE.map(v => `<div class="card tap" onclick="location.hash='#/lesson/v:${v.id}'"><div class="ic">${v.icon}</div><div class="grow"><div class="title">${esc(v.name)}</div></div><div class="chev">›</div></div>`).join('')}`;
 }
 function viewDrills() {
@@ -1066,11 +1067,11 @@ function go(r) { location.hash = '#/' + r; }
 function route() {
   speechSynthesis?.cancel?.();
   const [, r = 'today', a, b] = location.hash.split('/');
-  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.r === r || (r === 'speed' && x.dataset.r === 'coach') || (r === 'script' && x.dataset.r === 'scripts') || (r === 'lesson' && x.dataset.r === 'learn')));
+  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.r === r || (r === 'speed' && x.dataset.r === 'coach') || (r === 'script' && x.dataset.r === 'scripts') || ((r === 'lesson' || r === 'listen') && x.dataset.r === 'learn')));
   window.scrollTo(0, 0);
   const R = { today: viewToday, plan: viewPlan, day: () => viewDay(+a), task: () => viewTask(+a, b), learn: viewLearn, lesson: () => viewLesson(decodeURIComponent(a), '<p><a href="#/learn" class="mut">‹ Learn</a></p>'),
     drills: viewDrills, drill: () => runDrill(a, { back: '<p><a href="#/drills" class="mut">‹ Drills</a></p>' }), studio: viewStudio, scripts: viewScripts, script: () => viewScriptLab(a), prompter: () => viewPrompter(a),
-    coach: () => viewCoach(a), speed: () => viewSpeed(a, b), progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
+    coach: () => viewCoach(a), speed: () => viewSpeed(a, b), listen: () => viewListen(a), progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
   try { (R[r] || viewToday)(); } catch (e) { console.error(e); M().innerHTML = `<div class="card">Something broke: ${esc(e.message)}</div>`; }
 }
 window.addEventListener('hashchange', route);
