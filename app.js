@@ -310,7 +310,7 @@ Locally measured: duration ${fmt(A.span, 1)} s speaking span, ${A.pauseCount} pa
 /* ───────────────────────── live coach (Gemini Live API over WebSocket) ───────────────────────── */
 class LiveCoach {
   constructor({ onText, onState, analyserCb }) { this.onText = onText; this.onState = onState; this.analyserCb = analyserCb; }
-  async start(instructions, kickoff) {
+  async start(instructions, kickoff, voice) {
     if (!G.ok()) throw new Error('Add your Gemini API key in Settings');
     if (!S.settings.liveModel) await G.autoPick();
     if (!S.settings.liveModel) throw new Error('No Live-capable model on this key. Use Lite mode.');
@@ -322,7 +322,7 @@ class LiveCoach {
     this.ws.onmessage = e => this.handle(e.data);
     this.ws.onclose = e => this.onState('closed', e.reason);
     this.send({ setup: { model: `models/${S.settings.liveModel}`,
-      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: S.settings.voice || 'Puck' } } } },
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice || S.settings.voice || 'Puck' } } } },
       systemInstruction: { parts: [{ text: (instructions.startsWith('ROLE-PLAY') ? '' : coachPersona() + '\n\n') + instructions }] }, inputAudioTranscription: {}, outputAudioTranscription: {} } });
     await new Promise((res, rej) => { this.ready = res; setTimeout(() => rej(new Error('Live setup timed out')), 12000); });
     this.mic = new Mic({ echoCancel: true, onChunk: (d, rate) => { if (this.ws?.readyState === 1) this.send({ realtimeInput: { audio: { data: b64(toPCM16(resample(d, rate, 16000)).buffer), mimeType: 'audio/pcm;rate=16000' } } }); } });
@@ -409,6 +409,7 @@ function mergeRemote(r) {
   if (!r) return; Object.entries(r.completed || {}).forEach(([k, v]) => { if (!S.completed[k]) S.completed[k] = v; });
   const ids = new Set(S.sessions.map(s => s.id)); (r.sessions || []).forEach(s => { if (!ids.has(s.id)) S.sessions.push(s); }); S.sessions.sort((a, b) => a.ts - b.ts);
   const sids = new Set(S.scripts.map(s => s.id)); (r.scripts || []).forEach(s => { if (!sids.has(s.id)) S.scripts.push(s); });
+  if (r.speed?.nights?.length) { const st = speedState(), have = new Set([st.active?.id, ...st.nights.map(n => n.id)]); r.speed.nights.forEach(n => { if (!have.has(n.id)) st.nights.push(n); }); st.nights.sort((a, b) => a.ts - b.ts); }
   if (r.assessment && (!S.assessment || r.assessment.ts > S.assessment.ts)) { S.assessment = r.assessment; S.focus = r.focus || S.focus; S.planNote = r.planNote || S.planNote; }
   if (r.startDate && r.startDate < S.startDate) S.startDate = r.startDate;
 }
@@ -558,6 +559,7 @@ function viewToday() {
     <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${done / tasks.length * 100}%"><span>${done}/${tasks.length}</span></div>
       <div class="grow"><div class="title">Lv ${level().n} · ${esc(level().name)}</div><div class="bar" style="margin:6px 0"><i style="width:${level().pct}%"></i></div><div class="mut small">${level().nextName ? `${level().toNext} XP to ${esc(level().nextName)}` : 'Max level'} · 🏅 ${earnedBadges().length}/${BADGES.length} badges</div></div></div>
     ${(() => { const h = activeHabit(); if (!h) return ''; const H = HABITS[h[0]]; return H ? `<div class="card tap" onclick="location.hash='#/drill/${H.drill}'"><div class="ic">🔁</div><div class="grow"><div class="title">Habit to break: ${esc(H.label)}</div><div class="mut small">Seen ${h[1].count}× · clean streak ${h[1].clean}/3 · tap for the fix drill</div></div><div class="chev">›</div></div>` : ''; })()}
+    <div class="card tap" onclick="location.hash='#/speed'"><div class="ic">💘</div><div class="grow"><div class="title">Speed Dating Night</div><div class="mut small">${S.speed?.active ? `Continue: ${S.speed.active.dates.length} of ${S.speed.active.order.length} dates done` : 'Timed dates with 24 people, then matches and analysis'}</div></div><div class="chev">›</div></div>
     <h1>Day ${n}: ${esc(d.theme)}</h1>
     <div class="bar"><i style="width:${done / tasks.length * 100}%"></i></div><p class="mut small">${done}/${tasks.length} done · ~${tasks.length * 4} min · daily goal: every card (+${tasks.length * 20} XP)</p>
     ${tasks.map(t => `<div class="card tap ${S.completed[`d${n}:${t.slot}`] ? 'done' : ''}" onclick="location.hash='#/task/${n}/${t.slot}'"><div class="ic">${t.ic}</div><div class="grow"><div class="title">${esc(t.title)}</div><div class="mut small">${esc(t.sub)}</div></div><div class="chev">›</div></div>`).join('')}
@@ -772,6 +774,7 @@ function viewCoach(preset) {
   const modes = [['couch', '🌍 Social Mixer: practise a real conversation'], ['followup', '🔎 Follow-up practice: they answer, you dig deeper'], ['chat', 'Casual chat — help me be funnier'], ['teach', 'Teach me a framework'], ['drill', 'Run a speaking drill'], ['interview', 'Mock interview / Q&A'], ['custom', 'Custom']];
   const voices = [['Puck', 'Upbeat'], ['Fenrir', 'Excitable'], ['Achird', 'Friendly'], ['Zephyr', 'Bright'], ['Sadachbia', 'Lively'], ['Laomedeia', 'Upbeat'], ['Aoede', 'Breezy'], ['Kore', 'Firm'], ['Charon', 'Informative'], ['Orus', 'Firm']];
   M().innerHTML = `<h1>🎙️ Coach Ari</h1><p class="mut small">Talk out loud. Social Mixer puts you in a conversation with a stranger at your event; tap 💡 Hint if you get stuck and End for your scorecard.</p>
+    <div class="card tap" onclick="location.hash='#/speed'"><div class="ic">💘</div><div class="grow"><div class="title">Speed Dating Night</div><div class="mut small">Bell, timer, notes and matches</div></div><div class="chev">›</div></div>
     <div class="card"><label>Session</label><select class="md">${modes.map(([k, v]) => `<option value="${k}" ${preset === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <div class="att"><label>Their mood</label><select class="at">${Object.entries(ATTITUDES).map(([k, v]) => `<option value="${k}" ${(S.settings.attitude || 'polite') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
     <div class="cu" hidden><label>What should the coach do?</label><textarea class="ct" placeholder="e.g. Quiz me on my favourite anime arcs and make me retell them with ABT"></textarea></div>
@@ -1063,11 +1066,11 @@ function go(r) { location.hash = '#/' + r; }
 function route() {
   speechSynthesis?.cancel?.();
   const [, r = 'today', a, b] = location.hash.split('/');
-  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.r === r || (r === 'script' && x.dataset.r === 'scripts') || (r === 'lesson' && x.dataset.r === 'learn')));
+  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.dataset.r === r || (r === 'speed' && x.dataset.r === 'coach') || (r === 'script' && x.dataset.r === 'scripts') || (r === 'lesson' && x.dataset.r === 'learn')));
   window.scrollTo(0, 0);
   const R = { today: viewToday, plan: viewPlan, day: () => viewDay(+a), task: () => viewTask(+a, b), learn: viewLearn, lesson: () => viewLesson(decodeURIComponent(a), '<p><a href="#/learn" class="mut">‹ Learn</a></p>'),
     drills: viewDrills, drill: () => runDrill(a, { back: '<p><a href="#/drills" class="mut">‹ Drills</a></p>' }), studio: viewStudio, scripts: viewScripts, script: () => viewScriptLab(a), prompter: () => viewPrompter(a),
-    coach: () => viewCoach(a), progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
+    coach: () => viewCoach(a), speed: () => viewSpeed(a, b), progress: () => viewProgress(), settings: viewSettings, assess: () => viewAssess(0) };
   try { (R[r] || viewToday)(); } catch (e) { console.error(e); M().innerHTML = `<div class="card">Something broke: ${esc(e.message)}</div>`; }
 }
 window.addEventListener('hashchange', route);
